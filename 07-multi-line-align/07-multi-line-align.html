@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>07 · Multi-Line Align · Flexbox Line Packing</title>
+
+  <!-- Shared styles -->
+  <link rel="stylesheet" href="../styles/reset.css" />
+  <link rel="stylesheet" href="../styles/brand.css" />
+  <link rel="stylesheet" href="../styles/layout.css" />
+
+  <!-- Chapter-specific -->
+  <link rel="stylesheet" href="./styles/flex-multi-line-align.css" />
+
+  <script defer src="../scripts/ui.js"></script>
+  <script defer src="./scripts/flex-multi-line-align.js"></script>
+</head>
+
+<body>
+
+  <header class="site-header">
+    <div class="brand-bar">
+      <div class="title">Professor Solo · WebDevTnT</div>
+      <nav>
+        <a class="active">Lesson</a>
+        <a>Demos</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="site-main">
+    <article class="glass glass--dark demo-card">
+
+      <header class="demo-header">
+        <p class="demo-kicker">Chapter 07 · Flexbox Multi-Line Behavior</p>
+        <h1>Multi-Line Align · Lines vs Items</h1>
+        <p class="demo-tagline">
+          Once your flex items start wrapping, <code>align-content</code> decides how the stack of
+          lines sits on the cross axis — separate from <code>justify-content</code> and
+          <code>align-items</code>.
+        </p>
+      </header>
+
+      <!-- TABS -->
+      <div class="demo-tabs">
+        <button class="demo-tab active" data-panel="packed-start">Packed at start</button>
+        <button class="demo-tab" data-panel="center-stack">Center the stack</button>
+        <button class="demo-tab" data-panel="spread-lines">Spread the lines</button>
+        <button class="demo-tab" data-panel="items-vs-lines">align-items vs align-content</button>
+      </div>
+
+      <!-- ============================================================
+           PANEL 01 — PACKED AT START (align-content: flex-start)
+      ============================================================ -->
+      <section class="demo-panel active" id="packed-start">
+        <div class="demo-layout">
+
+          <div class="demo-preview">
+            <h2>Lines packed at the top</h2>
+            <p>
+              With <code>flex-wrap: wrap</code> and <code>align-content: flex-start</code>,
+              the wrapped lines hug the start edge of the cross axis. Any extra height sits
+              after the last line.
+            </p>
+
+            <div class="flex-scene align-scene scene-start">
+              <div class="line-stack stack-start">
+                <div class="align-card align-card--captain">Captain</div>
+                <div class="align-card">Navigator</div>
+                <div class="align-card">Engineer</div>
+                <div class="align-card">Scientist</div>
+                <div class="align-card">Medic</div>
+                <div class="align-card">Security</div>
+                <div class="align-card">Comms</div>
+                <div class="align-card">Ops</div>
+                <div class="align-card">AI</div>
+              </div>
+              <p class="line-legend">
+                Container: <code>display: flex;</code> ·
+                <code>flex-wrap: wrap;</code> ·
+                <code>align-content: flex-start;</code>
+              </p>
+            </div>
+          </div>
+
+          <div class="demo-code">
+            <h3>Key CSS</h3>
+            <pre><code>.line-stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  height: 16rem;          /* fixed cross size so extra space is visible */
+  align-content: flex-start;
+}</code></pre>
+
+            <h3>HTML structure</h3>
+            <pre><code>&lt;div class="flex-scene align-scene scene-start"&gt;
+  &lt;div class="line-stack stack-start"&gt;
+    &lt;div class="align-card"&gt;Captain&lt;/div&gt;
+    &lt;!-- …more crew cards… --&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ============================================================
+           PANEL 02 — CENTER THE STACK (align-content: center)
+      ============================================================ -->
+      <section class="demo-panel" id="center-stack">
+        <div class="demo-layout">
+
+          <div class="demo-preview">
+            <h2>Center the stack of lines</h2>
+            <p>
+              Same items, same wrapping, same height. Switch to
+              <code>align-content: center</code> and the whole block of lines
+              moves into the middle of the cross axis.
+            </p>
+
+            <div class="flex-scene align-scene scene-center">
+              <div class="line-stack stack-center">
+                <div class="align-card align-card--captain">Captain</div>
+                <div class="align-card">Navigator</div>
+                <div class="align-card">Engineer</div>
+                <div class="align-card">Scientist</div>
+                <div class="align-card">Medic</div>
+                <div class="align-card">Security</div>
+                <div class="align-card">Comms</div>
+                <div class="align-card">Ops</div>
+                <div class="align-card">AI</div>
+              </div>
+              <p class="line-legend">
+                Container: <code>display: flex;</code> ·
+                <code>flex-wrap: wrap;</code> ·
+                <code>align-content: center;</code>
+              </p>
+            </div>
+          </div>
+
+          <div class="demo-code">
+            <h3>Key CSS</h3>
+            <pre><code>.scene-center .line-stack {
+  align-content: center;
+}</code></pre>
+
+            <h3>What changed?</h3>
+            <p>
+              Only the <code>align-content</code> value. The items wrap at the
+              same breakpoints; we are moving the <em>stack of lines</em>, not
+              the individual cards within each line.
+            </p>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ============================================================
+           PANEL 03 — SPREAD THE LINES (align-content: space-between)
+      ============================================================ -->
+      <section class="demo-panel" id="spread-lines">
+        <div class="demo-layout">
+
+          <div class="demo-preview">
+            <h2>Spread the lines across the stage</h2>
+            <p>
+              With <code>align-content: space-between</code>, each flex line is treated
+              like a big “item” along the cross axis and the free space is pushed
+              between them.
+            </p>
+
+            <div class="flex-scene align-scene scene-spread">
+              <div class="line-stack stack-spread">
+                <div class="align-card align-card--captain">Captain</div>
+                <div class="align-card">Navigator</div>
+                <div class="align-card">Engineer</div>
+                <div class="align-card">Scientist</div>
+                <div class="align-card">Medic</div>
+                <div class="align-card">Security</div>
+                <div class="align-card">Comms</div>
+                <div class="align-card">Ops</div>
+                <div class="align-card">AI</div>
+              </div>
+              <p class="line-legend">
+                Container: <code>flex-wrap: wrap;</code> ·
+                <code>justify-content: space-between;</code> ·
+                <code>align-content: space-between;</code>
+              </p>
+            </div>
+          </div>
+
+          <div class="demo-code">
+            <h3>Key CSS</h3>
+            <pre><code>.scene-spread .line-stack {
+  justify-content: space-between;  /* items on each line */
+  align-content: space-between;    /* spacing between lines */
+}</code></pre>
+
+            <h3>Main vs cross axis</h3>
+            <p>
+              <code>justify-content</code> still controls item spacing within
+              each line (main axis), while <code>align-content</code> controls
+              spacing between the lines (cross axis).
+            </p>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ============================================================
+           PANEL 04 — align-items vs align-content
+      ============================================================ -->
+      <section class="demo-panel" id="items-vs-lines">
+        <div class="demo-layout">
+
+          <div class="demo-preview">
+            <h2><code>align-items</code> vs <code>align-content</code></h2>
+            <p>
+              Both say “align”, but they operate at different levels:
+            </p>
+
+            <ul class="align-compare">
+              <li><strong>align-items</strong> — how items sit on the cross axis
+                <em>inside each line</em>.
+              </li>
+              <li><strong>align-content</strong> — how the <em>stack of lines</em>
+                sits on the cross axis when there is extra space.</li>
+            </ul>
+
+            <div class="flex-scene align-scene scene-compare">
+              <div class="compare-column">
+                <div class="compare-label">align-items: center;</div>
+                <div class="line-stack stack-items">
+                  <div class="align-card align-card--captain">Captain</div>
+                  <div class="align-card align-card--tall">Navigator</div>
+                  <div class="align-card">Engineer</div>
+                  <div class="align-card">Scientist</div>
+                  <div class="align-card">Medic</div>
+                  <div class="align-card">Security</div>
+                </div>
+              </div>
+
+              <div class="compare-column">
+                <div class="compare-label">align-content: center;</div>
+                <div class="line-stack stack-lines">
+                  <div class="align-card align-card--captain">Captain</div>
+                  <div class="align-card align-card--tall">Navigator</div>
+                  <div class="align-card">Engineer</div>
+                  <div class="align-card">Scientist</div>
+                  <div class="align-card">Medic</div>
+                  <div class="align-card">Security</div>
+                </div>
+              </div>
+            </div>
+
+            <p class="align-note">
+              In the left track, we only change how items line up within a line.
+              In the right track, we move the stack of lines within the taller
+              container.
+            </p>
+          </div>
+
+          <div class="demo-code">
+            <h3>Key CSS</h3>
+            <pre><code>.stack-items {
+  flex-wrap: wrap;
+  align-items: center;   /* items within each line */
+  align-content: stretch;
+}
+
+.stack-lines {
+  flex-wrap: wrap;
+  align-items: stretch;
+  align-content: center; /* the group of lines */
+}</code></pre>
+
+            <h3>Takeaway</h3>
+            <p>
+              <strong>align the items</strong> when you care about how cards
+              sit in a line. <strong>Align the content</strong> when you care
+              where the whole stack of lines sits inside its container.
+            </p>
+          </div>
+
+        </div>
+      </section>
+
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <span>Professor Solo · WebDevTnT</span>
+    <span class="muted">© 2025 Josh Solomon</span>
+  </footer>
+
+</body>
+
+</html>

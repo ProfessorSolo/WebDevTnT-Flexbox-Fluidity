@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>01 · Flex Containers · The Power of Flow</title>
+
+  <!-- Shared styles -->
+  <link rel="stylesheet" href="../styles/reset.css" />
+  <link rel="stylesheet" href="../styles/brand.css" />
+  <link rel="stylesheet" href="../styles/layout.css" />
+
+  <!-- Chapter-specific -->
+  <link rel="stylesheet" href="./styles/flex-containers.css" />
+
+  <script defer src="../scripts/ui.js"></script>
+</head>
+
+<body>
+
+  <header class="site-header">
+    <div class="brand-bar">
+      <div class="title">Professor Solo · WebDevTnT</div>
+      <nav>
+        <a class="active">Lesson</a>
+        <a>Demos</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="site-main">
+    <article class="glass glass--dark demo-card">
+
+      <header class="demo-header">
+        <p class="demo-kicker">Chapter 01 · Flexbox Fluid Architecture</p>
+        <h1>Flex Containers · The Power of Flow</h1>
+        <p class="demo-tagline">
+          Same children, new rules of space. Flip one parent from block flow to flex
+          and watch the layout rewrite itself — without touching the HTML.
+        </p>
+      </header>
+
+      <!-- TABS -->
+      <div class="demo-tabs">
+        <button class="demo-tab active" data-panel="block-flow">Block flow</button>
+        <button class="demo-tab" data-panel="flex-container">Flex container</button>
+        <button class="demo-tab" data-panel="flex-axes">Flex + axes teaser</button>
+        <button class="demo-tab" data-panel="keep-learning">p.s. › Keep Learning</button>
+      </div>
+
+      <!-- ============================================================
+           PANEL 01 — BLOCK FLOW
+      ============================================================ -->
+      <section class="demo-panel active" id="block-flow">
+        <div class="demo-layout">
+
+          <div class="demo-preview">
+            <h2>Block flow: children stack full-width</h2>
+            <p>
+              In normal block flow, each crate behaves like a block element:
+              it stretches to fill the track and stacks top-to-bottom.
+            </p>
+
+            <div class="flex-scene">
+              <div class="crate-track mode-block">
+                <div class="crate crate-a">
+                  <span class="crate-label">Crate A</span>
+                  <span class="crate-caption">Block element · full width</span>
+                </div>
+                <div class="crate crate-b">
+                  <span class="crate-label">Crate B</span>
+                  <span class="crate-caption">Stacks under A</span>
+                </div>
+                <div class="crate crate-c">
+                  <span class="crate-label">Crate C</span>
+                  <span class="crate-caption">Stacks under B</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="demo-code">
+            <h3>Key CSS</h3>
+            <pre><code>.crate-track {
+  /* default layout: block flow */
+}
+
+.crate {
+  display: block;
+  width: min(11rem, 100%);
+  aspect-ratio: 1 / 1;
+  margin-bottom: 0.75rem;
+}</code></pre>
+
+            <h3>HTML structure</h3>
+            <pre><code>&lt;div class="flex-scene"&gt;
+  &lt;div class="crate-track"&gt;
+    &lt;div class="crate"&gt;Crate A&lt;/div&gt;
+    &lt;div class="crate"&gt;Crate B&lt;/div&gt;
+    &lt;div class="crate"&gt;Crate C&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ============================================================
+           PANEL 02 — FLEX CONTAINER
+      ============================================================ -->
+      <section class="demo-panel" id="flex-container">
+        <div class="demo-layout">
+
+          <div class="demo-preview">
+            <h2>Flex container: same crates, new main axis</h2>
+            <p>
+              Flip the parent to <code>display: flex</code>. Now the crates share
+              a horizontal main axis and line up in a row — still using the exact
+              same HTML.
+            </p>
+
+            <div class="flex-scene">
+              <div class="crate-track mode-flex">
+                <div class="crate crate-a">
+                  <span class="crate-letter">A</span>
+                </div>
+                <div class="crate crate-b">
+                  <span class="crate-letter">B</span>
+                </div>
+                <div class="crate crate-c">
+                  <span class="crate-letter">C</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="demo-code">
+            <h3>Key CSS</h3>
+            <pre><code>.crate-track {
+  display: flex;
+  gap: 1.25rem;
+}
+
+.crate {
+  aspect-ratio: 1 / 1;
+  flex: 1 1 11rem;
+  max-width: 11rem;
+}</code></pre>
+
+            <h3>HTML structure</h3>
+            <pre><code>&lt;div class="flex-scene"&gt;
+  &lt;div class="crate-track"&gt;
+    &lt;div class="crate"&gt;A&lt;/div&gt;
+    &lt;div class="crate"&gt;B&lt;/div&gt;
+    &lt;div class="crate"&gt;C&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ============================================================
+           PANEL 03 — FLEX + AXES TEASER
+      ============================================================ -->
+      <section class="demo-panel" id="flex-axes">
+        <div class="demo-layout">
+
+          <div class="demo-preview">
+            <h2>Flex container + axes overlay</h2>
+            <p>
+              Same flex container, now with main axis (row) and cross axis
+              annotated so direction will make instant sense in the next chapter.
+            </p>
+
+            <div class="flex-scene scene-axes">
+              <div class="axis-label axis-main">- - Main axis (row) - -</div>
+              <div class="axis-label axis-cross">- - Cross axis - -</div>
+
+              <div class="crate-track mode-flex axes-visible">
+                <div class="crate crate-a">
+                  <span class="crate-letter">A</span>
+                </div>
+                <div class="crate crate-b">
+                  <span class="crate-letter">B</span>
+                </div>
+                <div class="crate crate-c">
+                  <span class="crate-letter">C</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="demo-code">
+            <h3>Key CSS</h3>
+            <pre><code>.crate-track {
+  display: flex;
+  gap: 1.25rem;
+}
+
+/* Axes are drawn on the scene, not as flex items */
+.scene-axes .axis-label {
+  position: absolute;
+}
+
+.crate {
+  aspect-ratio: 1 / 1;
+  flex: 1 1 11rem;
+}</code></pre>
+
+            <h3>HTML structure</h3>
+            <pre><code>&lt;div class="flex-scene scene-axes"&gt;
+  &lt;div class="axis-label axis-main"&gt;Main axis (row)&lt;/div&gt;
+  &lt;div class="axis-label axis-cross"&gt;Cross axis&lt;/div&gt;
+
+  &lt;div class="crate-track"&gt;
+    &lt;div class="crate"&gt;A&lt;/div&gt;
+    &lt;div class="crate"&gt;B&lt;/div&gt;
+    &lt;div class="crate"&gt;C&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ============================================================
+           PANEL 04 — KEEP LEARNING
+      ============================================================ -->
+      <section class="demo-panel" id="keep-learning">
+        <div class="demo-layout demo-layout--stacked">
+          <div class="demo-preview">
+            <h2>p.s. › Keep Learning</h2>
+            <p>
+              A few ways to push past the demo and really own flex containers.
+            </p>
+
+            <hr />
+
+            <h3>Try this in your own sandbox</h3>
+            <ul class="keep-list">
+              <li>
+                Add a fourth crate and watch how flex redistributes space
+                compared to block flow.
+              </li>
+              <li>
+                Change the container’s <code>gap</code> and notice that the HTML
+                and crate sizes stay the same.
+              </li>
+              <li>
+                Swap the crate content for images or icons and confirm that the
+                container rules still control the layout.
+              </li>
+            </ul>
+
+            <h3>AI prompt you can steal</h3>
+            <p class="keep-prompt-label">Paste this into your AI assistant:</p>
+            <pre class="keep-prompt"><code>Explain flex containers to me using
+three different visual metaphors (not crates).
+For each metaphor, give:
+
+1. A short story description.
+2. A small HTML + CSS example.
+3. One question I should be able to answer
+   if I really understand it.</code></pre>
+          </div>
+        </div>
+      </section>
+
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <span>Professor Solo · WebDevTnT</span>
+    <span class="muted">© 2025 Josh Solomon</span>
+  </footer>
+
+</body>
+
+</html>

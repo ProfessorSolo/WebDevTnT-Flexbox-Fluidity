@@ -1,0 +1,256 @@
+@charset "utf-8";
+
+/* ============================================================
+   Chapter 01 — Flex Containers · The Power of Flow
+   ============================================================ */
+
+/* Scene shell */
+.flex-scene {
+  position: relative;
+  width: 100%;
+  min-height: 220px;
+  padding: 1.4rem;
+  border-radius: 20px;
+  border: 1px solid rgba(148, 163, 184, 0.9);
+  background: radial-gradient(
+      circle at 0% 0%,
+      rgba(56, 189, 248, 0.3),
+      transparent 55%
+    ),
+    radial-gradient(
+      circle at 100% 100%,
+      rgba(244, 63, 94, 0.3),
+      transparent 55%
+    ),
+    linear-gradient(to right, rgba(148, 163, 184, 0.22) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.22) 1px, transparent 1px);
+  background-size: auto, auto, 40px 40px, 40px 40px;
+  background-position: 0 0, 100% 100%, 0 0, 0 0;
+  background-color: rgba(15, 23, 42, 0.96);
+  box-shadow: 0 22px 55px rgba(15, 23, 42, 0.85);
+}
+
+/* Container that switches between block and flex */
+.crate-track {
+  position: relative;
+  padding: 1.1rem;
+  border-radius: 16px;
+  background: radial-gradient(circle at 0% 0%, #0ea5e988, #020617ff);
+  box-shadow: 0 0 0 1px rgba(148, 163, 184, 0.5),
+    0 18px 40px rgba(0, 0, 0, 0.65);
+}
+
+/* BLOCK MODE */
+.mode-block .crate {
+  display: block;
+  width: min(11rem, 100%);
+  aspect-ratio: 1 / 1;
+  margin-bottom: 0.8rem;
+}
+
+.mode-block .crate:last-child {
+  margin-bottom: 0;
+}
+
+/* FLEX MODE */
+.mode-flex {
+  display: flex;
+  gap: 1.25rem;
+}
+
+.mode-flex .crate {
+  aspect-ratio: 1 / 1;
+  flex: 1 1 11rem;
+  max-width: 11rem;
+}
+
+/* Crate styling */
+.crate {
+  position: relative;
+  padding: 1rem;
+  border-radius: 14px;
+  background: radial-gradient(circle at 10% 0%, #1d4ed8, #020617);
+  box-shadow: 0 0 0 1px rgba(148, 163, 184, 0.7),
+    0 18px 35px rgba(15, 23, 42, 0.95);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+}
+
+/* Neon frame */
+.crate::before {
+  content: '';
+  position: absolute;
+  inset: 6px;
+  border-radius: 10px;
+  border: 2px solid transparent;
+  border-image: linear-gradient(120deg, #22d3ee, #a855f7, #f97316, #22c55e) 1;
+  opacity: 0.85;
+  pointer-events: none;
+}
+
+/* Per-crate tint tweaks */
+.crate-a::before {
+  border-image-source: linear-gradient(120deg, #22d3ee, #a855f7);
+}
+
+.crate-b::before {
+  border-image-source: linear-gradient(120deg, #a855f7, #f97316);
+}
+
+.crate-c::before {
+  border-image-source: linear-gradient(120deg, #22c55e, #22d3ee);
+}
+
+/* Block-flow labels + captions */
+.crate-label {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.12rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: #e5e7eb;
+  background: rgba(15, 23, 42, 0.9);
+  box-shadow: 0 0 0 1px rgba(148, 163, 184, 0.9);
+  margin-bottom: 0.4rem;
+}
+
+.crate-caption {
+  position: relative;
+  display: block;
+  font-size: 0.78rem;
+  color: #cbd5f5;
+  opacity: 0.9;
+}
+
+/* Letter glyphs for flex panels */
+.crate-letter {
+  position: relative;
+  font-size: 1.9rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #e5e7eb;
+}
+
+/* Center contents in flex + axes panels */
+.mode-flex .crate,
+.scene-axes .crate {
+  align-items: center;
+  justify-content: center;
+}
+
+/* Hide verbose labels in flex/axes panels (just in case) */
+.mode-flex .crate-label,
+.mode-flex .crate-caption,
+.scene-axes .crate-label,
+.scene-axes .crate-caption {
+  display: none;
+}
+
+/* ============================================================
+   AXES TEASER — arrows + labels
+   ============================================================ */
+
+.scene-axes {
+  position: relative;
+}
+
+/* Neon axis lines */
+.scene-axes::before,
+.scene-axes::after {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+  opacity: 0.9;
+}
+
+/* Main axis (horizontal) */
+.scene-axes::before {
+  left: 2.4rem;
+  right: 2.4rem;
+  bottom: 2.3rem;
+  height: 2px;
+  background: linear-gradient(to right, #22d3ee, #a855f7);
+}
+
+/* Cross axis (vertical) */
+.scene-axes::after {
+  top: 2.3rem;
+  bottom: 2.3rem;
+  left: 2.3rem;
+  width: 2px;
+  background: linear-gradient(to bottom, #22d3ee, #22c55e);
+}
+
+/* Axis labels (not flex items) */
+.axis-label {
+  position: absolute;
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(226, 232, 240, 0.9);
+}
+
+.axis-main {
+  left: 2rem;
+  right: 2rem;
+  bottom: 0.4rem;
+  text-align: center;
+}
+
+.axis-cross {
+  left: -1.2rem;
+  top: 50%;
+  transform: rotate(-90deg) translateX(10%) translateY(-2rem);
+  transform-origin: center;
+}
+
+/* Tweak crate shadows slightly in axes mode */
+.scene-axes .crate {
+  box-shadow: 0 0 0 1px rgba(148, 163, 184, 0.55),
+    0 18px 35px rgba(15, 23, 42, 0.9);
+}
+
+/* ============================================================
+   KEEP LEARNING PANEL
+   ============================================================ */
+
+.demo-layout--stacked {
+  display: block;
+}
+
+.keep-list {
+  margin: 1rem 0 1.25rem;
+  padding-left: 1.1rem;
+  font-size: 0.95rem;
+  color: #dbeafe;
+}
+
+.keep-list li + li {
+  margin-top: 0.4rem;
+}
+
+.keep-prompt-label {
+  margin-bottom: 0.35rem;
+  font-size: 0.9rem;
+  color: #e5e7eb;
+}
+
+.keep-prompt {
+  margin: 0;
+  padding: 0.85rem 1rem;
+  border-radius: 12px;
+  background: rgba(15, 23, 42, 0.9);
+  box-shadow: 0 0 0 1px rgba(148, 163, 184, 0.7);
+  font-size: 0.82rem;
+  line-height: 1.5;
+  white-space: pre-wrap;
+}

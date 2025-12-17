@@ -1,0 +1,230 @@
+@charset "utf-8";
+
+/* ============================================================
+   Chapter 06 — Wrap & Flow · Flexbox Multi-Row Layouts
+   ============================================================ */
+
+/* Scene shell */
+.flex-scene {
+  position: relative;
+  width: 100%;
+  min-height: 220px;
+  padding: 1.4rem;
+  border-radius: 20px;
+  border: 1px solid rgba(148, 163, 184, 0.9);
+  background: radial-gradient(
+      circle at 0% 0%,
+      rgba(56, 189, 248, 0.3),
+      transparent 55%
+    ),
+    radial-gradient(
+      circle at 100% 100%,
+      rgba(244, 63, 94, 0.3),
+      transparent 55%
+    ),
+    linear-gradient(to right, rgba(148, 163, 184, 0.22) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.22) 1px, transparent 1px);
+  background-size: auto, auto, 40px 40px, 40px 40px;
+  background-position: 0 0, 100% 100%, 0 0, 0 0;
+  background-color: rgba(15, 23, 42, 0.96);
+  box-shadow: 0 22px 55px rgba(15, 23, 42, 0.85);
+}
+
+/* Shared scene layout */
+.wrap-scene,
+.flow-scene {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  align-items: stretch;
+}
+
+/* Legend text under tracks */
+.chip-legend {
+  font-size: 0.85rem;
+  color: #bfdbfe;
+  text-align: center;
+}
+
+/* ============================================================
+   Chip track (flex container)
+   ============================================================ */
+
+.chip-track {
+  position: relative;
+  padding: 1.1rem 1.3rem;
+  border-radius: 16px;
+  background: radial-gradient(circle at 0% 0%, #0ea5e988, #020617ff);
+  box-shadow: 0 0 0 1px rgba(148, 163, 184, 0.5),
+    0 18px 40px rgba(0, 0, 0, 0.65);
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: nowrap; /* base, overridden where needed */
+  width: 100%;
+  max-width: 720px;
+  margin-inline: auto;
+}
+
+/* For nowrap scene, let items squeeze if needed */
+.scene-nowrap .chip-track {
+  justify-content: flex-start;
+}
+
+/* For wrap scene, make the container a bit narrower so wrapping is obvious */
+.scene-wrap .chip-track {
+  max-width: 520px;
+}
+
+/* ============================================================
+   Chips (flex items)
+   ============================================================ */
+
+.chip {
+  position: relative;
+  padding: 0.7rem 0.9rem;
+  border-radius: 999px;
+  background: radial-gradient(circle at 10% 0%, #1d4ed8, #020617);
+  box-shadow: 0 0 0 1px rgba(148, 163, 184, 0.7),
+    0 14px 30px rgba(15, 23, 42, 0.95);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+}
+
+/* Neon ring */
+.chip::before {
+  content: '';
+  position: absolute;
+  inset: 4px;
+  border-radius: inherit;
+  border: 2px solid transparent;
+  border-image: linear-gradient(120deg, #22d3ee, #a855f7, #f97316, #22c55e) 1;
+  opacity: 0.85;
+  pointer-events: none;
+}
+
+/* Subtle per-chip tints */
+.chip-1::before {
+  border-image-source: linear-gradient(120deg, #22d3ee, #a855f7);
+}
+.chip-2::before {
+  border-image-source: linear-gradient(120deg, #a855f7, #f97316);
+}
+.chip-3::before {
+  border-image-source: linear-gradient(120deg, #f97316, #22c55e);
+}
+.chip-4::before {
+  border-image-source: linear-gradient(120deg, #22c55e, #22d3ee);
+}
+.chip-5::before {
+  border-image-source: linear-gradient(120deg, #38bdf8, #a855f7);
+}
+.chip-6::before {
+  border-image-source: linear-gradient(120deg, #ec4899, #22c55e);
+}
+
+.chip-label {
+  position: relative;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #e5e7eb;
+}
+
+/* ============================================================
+   Wrap vs nowrap behaviors
+   ============================================================ */
+
+.track-nowrap {
+  flex-wrap: nowrap;
+}
+
+.track-wrap {
+  flex-wrap: wrap;
+}
+
+/* Give wrap chips a base width so wrapping is clear */
+.track-wrap .chip {
+  flex: 0 0 7rem;
+}
+
+/* ============================================================
+   Flow combos
+   ============================================================ */
+
+.flow-scene {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.1rem;
+}
+
+.flow-column {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.flow-label {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: rgba(226, 232, 240, 0.85);
+}
+
+/* Shared sizing for flow demo chips */
+.flow-scene .chip-track {
+  max-width: 100%;
+}
+
+.flow-scene .chip-track .chip {
+  flex: 0 0 6.75rem;
+}
+
+/* flex-flow combos */
+.flow-row-wrap {
+  flex-flow: row wrap;
+  justify-content: flex-start;
+}
+
+.flow-row-reverse-wrap {
+  flex-flow: row-reverse wrap;
+  justify-content: flex-end;
+}
+
+/* ============================================================
+   KEEP LEARNING PANEL
+   ============================================================ */
+
+.demo-layout--stacked {
+  display: block;
+}
+
+.keep-list {
+  margin: 1rem 0 1.25rem;
+  padding-left: 1.1rem;
+  font-size: 0.95rem;
+  color: #dbeafe;
+}
+
+.keep-list li + li {
+  margin-top: 0.4rem;
+}
+
+.keep-prompt-label {
+  margin-bottom: 0.35rem;
+  font-size: 0.9rem;
+  color: #e5e7eb;
+}
+
+.keep-prompt {
+  margin: 0;
+  padding: 0.85rem 1rem;
+  border-radius: 12px;
+  background: rgba(15, 23, 42, 0.9);
+  box-shadow: 0 0 0 1px rgba(148, 163, 184, 0.7);
+  font-size: 0.82rem;
+  line-height: 1.5;
+  white-space: pre-wrap;
+}

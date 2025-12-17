@@ -1,0 +1,234 @@
+@charset "utf-8";
+
+/* ============================================================
+   Chapter 07 — Mind the Gap · Flexbox Spacing Without Drama
+   ============================================================ */
+
+/* Scene shell */
+.flex-scene {
+  position: relative;
+  width: 100%;
+  min-height: 220px;
+  padding: 1.4rem;
+  border-radius: 20px;
+  border: 1px solid rgba(148, 163, 184, 0.9);
+  background: radial-gradient(
+      circle at 0% 0%,
+      rgba(56, 189, 248, 0.3),
+      transparent 55%
+    ),
+    radial-gradient(
+      circle at 100% 100%,
+      rgba(244, 63, 94, 0.3),
+      transparent 55%
+    ),
+    linear-gradient(to right, rgba(148, 163, 184, 0.22) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.22) 1px, transparent 1px);
+  background-size: auto, auto, 40px 40px, 40px 40px;
+  background-position: 0 0, 100% 100%, 0 0, 0 0;
+  background-color: rgba(15, 23, 42, 0.96);
+  box-shadow: 0 22px 55px rgba(15, 23, 42, 0.85);
+}
+
+/* Shared scene layout */
+.gap-scene {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  align-items: center;
+}
+
+/* Legend text under track */
+.tile-legend {
+  font-size: 0.85rem;
+  color: #bfdbfe;
+  text-align: center;
+}
+
+/* ============================================================
+   Tile track (flex container)
+   ============================================================ */
+
+.tile-track {
+  position: relative;
+  padding: 1.2rem 1.4rem;
+  border-radius: 16px;
+  background: radial-gradient(circle at 0% 0%, #0ea5e988, #020617ff);
+  box-shadow: 0 0 0 1px rgba(148, 163, 184, 0.5),
+    0 18px 40px rgba(0, 0, 0, 0.65);
+  display: flex;
+  width: 100%;
+  max-width: 720px;
+}
+
+/* Base: row direction, align center */
+.tile-track {
+  align-items: center;
+}
+
+/* ============================================================
+   Tiles (flex items)
+   ============================================================ */
+
+.tile {
+  position: relative;
+  padding: 0.9rem 1.3rem;
+  border-radius: 12px;
+  background: radial-gradient(circle at 10% 0%, #1d4ed8, #020617);
+  box-shadow: 0 0 0 1px rgba(148, 163, 184, 0.7),
+    0 14px 30px rgba(15, 23, 42, 0.95);
+  min-width: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Neon border */
+.tile::before {
+  content: '';
+  position: absolute;
+  inset: 4px;
+  border-radius: inherit;
+  border: 2px solid transparent;
+  border-image: linear-gradient(120deg, #22d3ee, #a855f7, #f97316, #22c55e) 1;
+  opacity: 0.85;
+  pointer-events: none;
+}
+
+/* Subtle per-tile tints */
+.tile-1::before {
+  border-image-source: linear-gradient(120deg, #22d3ee, #a855f7);
+}
+.tile-2::before {
+  border-image-source: linear-gradient(120deg, #a855f7, #f97316);
+}
+.tile-3::before {
+  border-image-source: linear-gradient(120deg, #f97316, #22c55e);
+}
+.tile-4::before {
+  border-image-source: linear-gradient(120deg, #22c55e, #22d3ee);
+}
+.tile-5::before {
+  border-image-source: linear-gradient(120deg, #38bdf8, #a855f7);
+}
+.tile-6::before {
+  border-image-source: linear-gradient(120deg, #ec4899, #22c55e);
+}
+
+.tile-label {
+  position: relative;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #e5e7eb;
+}
+
+/* ============================================================
+   No gap scene (margins)
+   ============================================================ */
+
+.track-no-gap {
+  justify-content: flex-start;
+}
+
+.track-no-gap .tile {
+  margin-right: 0.75rem;
+}
+
+.track-no-gap .tile:last-child {
+  margin-right: 0;
+}
+
+/* ============================================================
+   Gap scene
+   ============================================================ */
+
+.track-gap {
+  justify-content: flex-start;
+  gap: 0.75rem;
+}
+
+.track-gap .tile {
+  margin: 0;
+}
+
+/* ============================================================
+   Row vs column gap scene
+   ============================================================ */
+
+.scene-rc-gap {
+  align-items: stretch;
+}
+
+.rc-column {
+  width: 100%;
+  max-width: 720px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.rc-label {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: rgba(226, 232, 240, 0.85);
+}
+
+.rc-track {
+  flex-wrap: wrap;
+  justify-content: flex-start;
+}
+
+/* Same base width so wrapping is clear */
+.rc-track .tile {
+  flex: 0 0 6.8rem;
+}
+
+/* gap on both axes */
+.rc-gap-both {
+  gap: 0.75rem;
+}
+
+/* different row vs column gap */
+.rc-gap-split {
+  row-gap: 0.9rem;
+  column-gap: 0.4rem;
+}
+
+/* ============================================================
+   KEEP LEARNING PANEL
+   ============================================================ */
+
+.demo-layout--stacked {
+  display: block;
+}
+
+.keep-list {
+  margin: 1rem 0 1.25rem;
+  padding-left: 1.1rem;
+  font-size: 0.95rem;
+  color: #dbeafe;
+}
+
+.keep-list li + li {
+  margin-top: 0.4rem;
+}
+
+.keep-prompt-label {
+  margin-bottom: 0.35rem;
+  font-size: 0.9rem;
+  color: #e5e7eb;
+}
+
+.keep-prompt {
+  margin: 0;
+  padding: 0.85rem 1rem;
+  border-radius: 12px;
+  background: rgba(15, 23, 42, 0.9);
+  box-shadow: 0 0 0 1px rgba(148, 163, 184, 0.7);
+  font-size: 0.82rem;
+  line-height: 1.5;
+  white-space: pre-wrap;
+}

@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>09 · Reordering Reality · Flex Order vs Source Order</title>
+
+  <!-- Shared styles -->
+  <link rel="stylesheet" href="../styles/reset.css" />
+  <link rel="stylesheet" href="../styles/brand.css" />
+  <link rel="stylesheet" href="../styles/layout.css" />
+
+  <!-- Chapter-specific -->
+  <link rel="stylesheet" href="./styles/flex-reorder.css" />
+
+  <script defer src="../scripts/ui.js"></script>
+</head>
+
+<body>
+
+  <header class="site-header">
+    <div class="brand-bar">
+      <div class="title">Professor Solo · WebDevTnT</div>
+      <nav>
+        <a class="active">Lesson</a>
+        <a>Demos</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="site-main">
+    <article class="glass glass--dark demo-card">
+
+      <header class="demo-header">
+        <p class="demo-kicker">Chapter 08 · Flexbox Fluid Architecture</p>
+        <h1>Reordering Reality · Flex Order vs Source Order</h1>
+        <p class="demo-tagline">
+          The <code>order</code> property can shuffle flex items on screen without
+          touching the HTML. Powerful, but remember: the DOM still tells the real story.
+        </p>
+      </header>
+
+      <!-- TABS -->
+      <div class="demo-tabs">
+        <button class="demo-tab active" data-panel="source-order">Source order</button>
+        <button class="demo-tab" data-panel="flex-order">Reordered with flex</button>
+        <button class="demo-tab" data-panel="responsive-flip">Responsive flip</button>
+        <button class="demo-tab" data-panel="keep-learning">p.s. › Keep Learning</button>
+      </div>
+
+      <!-- ============================================================
+           PANEL 01 — SOURCE ORDER
+      ============================================================ -->
+      <section class="demo-panel active" id="source-order">
+        <div class="demo-layout">
+
+          <div class="demo-preview">
+            <h2>Source order: the timeline as written</h2>
+            <p>
+              This track shows the steps exactly as they appear in the HTML:
+              1 → 2 → 3 → 4. No <code>order</code> overrides, just pure source order.
+            </p>
+
+            <div class="flex-scene reorder-scene scene-source">
+              <div class="station-track track-source">
+                <div class="station station-1">
+                  <span class="station-main">1</span>
+                  <span class="station-caption">Intro</span>
+                </div>
+                <div class="station station-2">
+                  <span class="station-main">2</span>
+                  <span class="station-caption">Problem</span>
+                </div>
+                <div class="station station-3">
+                  <span class="station-main">3</span>
+                  <span class="station-caption">Solution</span>
+                </div>
+                <div class="station station-4">
+                  <span class="station-main">4</span>
+                  <span class="station-caption">Call to action</span>
+                </div>
+              </div>
+              <p class="station-legend">
+                HTML order and visual order match: <code>order</code> is left at its default of
+                <code>0</code> for every item.
+              </p>
+            </div>
+          </div>
+
+          <div class="demo-code">
+            <h3>Key CSS</h3>
+            <pre><code>.station-track {
+  display: flex;
+  gap: 1.25rem;
+}
+
+.track-source .station {
+  /* default: order: 0; */
+}</code></pre>
+
+            <h3>HTML structure</h3>
+            <pre><code>&lt;div class="flex-scene"&gt;
+  &lt;div class="station-track track-source"&gt;
+    &lt;div class="station"&gt;1&lt;/div&gt;
+    &lt;div class="station"&gt;2&lt;/div&gt;
+    &lt;div class="station"&gt;3&lt;/div&gt;
+    &lt;div class="station"&gt;4&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ============================================================
+           PANEL 02 — FLEX ORDER
+      ============================================================ -->
+      <section class="demo-panel" id="flex-order">
+        <div class="demo-layout">
+
+          <div class="demo-preview">
+            <h2>Reordered with flex: same HTML, new sequence</h2>
+            <p>
+              Now we boost step 3 to the front using <code>order</code>. The
+              source order is still 1 → 2 → 3 → 4, but visually we see 3 → 1 → 2 → 4.
+            </p>
+
+            <div class="flex-scene reorder-scene scene-flex-order">
+              <div class="station-track track-flex-order">
+                <div class="station station-1">
+                  <span class="station-main">1</span>
+                  <span class="station-caption">Intro</span>
+                  <span class="order-pill">order: 1</span>
+                </div>
+                <div class="station station-2">
+                  <span class="station-main">2</span>
+                  <span class="station-caption">Problem</span>
+                  <span class="order-pill">order: 2</span>
+                </div>
+                <div class="station station-3">
+                  <span class="station-main">3</span>
+                  <span class="station-caption">Solution</span>
+                  <span class="order-pill order-pill-highlight">order: -1</span>
+                </div>
+                <div class="station station-4">
+                  <span class="station-main">4</span>
+                  <span class="station-caption">Call to action</span>
+                  <span class="order-pill">order: 3</span>
+                </div>
+              </div>
+              <p class="station-legend">
+                DOM order: <code>1, 2, 3, 4</code> · Visual order:
+                <code>3, 1, 2, 4</code>. Screen readers still follow the DOM.
+              </p>
+            </div>
+          </div>
+
+          <div class="demo-code">
+            <h3>Key CSS</h3>
+            <pre><code>.track-flex-order .station-1 { order: 1; }
+.track-flex-order .station-2 { order: 2; }
+.track-flex-order .station-3 { order: -1; } /* moves first */
+.track-flex-order .station-4 { order: 3; }</code></pre>
+
+            <h3>HTML structure</h3>
+            <pre><code>&lt;div class="station-track track-flex-order"&gt;
+  &lt;div class="station station-1"&gt;…&lt;/div&gt;
+  &lt;div class="station station-2"&gt;…&lt;/div&gt;
+  &lt;div class="station station-3"&gt;…&lt;/div&gt;
+  &lt;div class="station station-4"&gt;…&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ============================================================
+           PANEL 03 — RESPONSIVE FLIP
+      ============================================================ -->
+      <section class="demo-panel" id="responsive-flip">
+        <div class="demo-layout">
+
+          <div class="demo-preview">
+            <h2>Responsive flip: hero content vs sidebar</h2>
+            <p>
+              On mobile we want the content first and sidebar second. On wider
+              screens, the sidebar can sit on the left while the main content
+              stays first in the HTML for accessibility.
+            </p>
+
+            <div class="flex-scene reorder-scene scene-responsive">
+              <div class="responsive-row">
+                <div class="responsive-label">Mobile layout (column)</div>
+                <div class="responsive-track responsive-mobile">
+                  <div class="panel panel-main">
+                    <span class="panel-title">Main content</span>
+                    <span class="panel-order">order: 1</span>
+                  </div>
+                  <div class="panel panel-sidebar">
+                    <span class="panel-title">Sidebar</span>
+                    <span class="panel-order">order: 2</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="responsive-row">
+                <div class="responsive-label">Desktop layout (row)</div>
+                <div class="responsive-track responsive-desktop">
+                  <div class="panel panel-main">
+                    <span class="panel-title">Main content</span>
+                    <span class="panel-order">order: 1</span>
+                  </div>
+                  <div class="panel panel-sidebar">
+                    <span class="panel-title">Sidebar</span>
+                    <span class="panel-order panel-order-highlight">order: 0</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <div class="demo-code">
+            <h3>Key CSS</h3>
+            <pre><code>.responsive-track {
+  display: flex;
+  gap: 1.25rem;
+}
+
+/* Mobile: column, content first visually and in DOM */
+.responsive-mobile {
+  flex-direction: column;
+}
+
+.responsive-mobile .panel-main    { order: 1; }
+.responsive-mobile .panel-sidebar { order: 2; }
+
+/* Desktop: row, sidebar on the left but DOM still main → sidebar */
+.responsive-desktop {
+  flex-direction: row;
+}
+
+.responsive-desktop .panel-main    { order: 1; }
+.responsive-desktop .panel-sidebar { order: 0; }</code></pre>
+
+            <h3>HTML structure</h3>
+            <pre><code>&lt;div class="responsive-track responsive-mobile"&gt;
+  &lt;div class="panel panel-main"&gt;…&lt;/div&gt;
+  &lt;div class="panel panel-sidebar"&gt;…&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;div class="responsive-track responsive-desktop"&gt;
+  &lt;div class="panel panel-main"&gt;…&lt;/div&gt;
+  &lt;div class="panel panel-sidebar"&gt;…&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ============================================================
+           PANEL 04 — KEEP LEARNING
+      ============================================================ -->
+      <section class="demo-panel" id="keep-learning">
+        <div class="demo-layout demo-layout--stacked">
+          <div class="demo-preview">
+            <h2>p.s. › Keep Learning</h2>
+            <p>
+              Reordering is a neat flex trick, but use it lightly. Your HTML still
+              defines tab order, reading order, and copy-paste order.
+            </p>
+
+            <hr />
+
+            <h3>Try this in your own sandbox</h3>
+            <ul class="keep-list">
+              <li>
+                Build a three-card row and use <code>order</code> to feature a
+                different card at the front for a promo state. Then toggle the
+                class off and on.
+              </li>
+              <li>
+                Create a “mobile-first” layout where the HTML is written in the
+                ideal reading order, and only the desktop view uses
+                <code>order</code> to move a sidebar or image.
+              </li>
+              <li>
+                Experiment with negative <code>order</code> values and large
+                positive values to see how flex items are sorted.
+              </li>
+            </ul>
+
+            <h3>AI prompt you can steal</h3>
+            <p class="keep-prompt-label">Paste this into your AI assistant:</p>
+            <pre class="keep-prompt"><code>Teach me how the flexbox
+order property works.
+
+Show:
+- A simple row in pure source order.
+- A version that uses order to move
+  one item to the front.
+- A responsive example where a
+  sidebar moves visually but the
+  DOM order stays accessible.
+
+Explain the tradeoffs for keyboard
+navigation and screen readers.</code></pre>
+          </div>
+        </div>
+      </section>
+
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <span>Professor Solo · WebDevTnT</span>
+    <span class="muted">© 2025 Josh Solomon</span>
+  </footer>
+
+</body>
+
+</html>

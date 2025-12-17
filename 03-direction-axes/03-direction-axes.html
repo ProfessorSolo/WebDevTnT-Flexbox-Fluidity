@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>03 · Flex Direction & Axes · March of the Bots</title>
+
+  <!-- Shared styles -->
+  <link rel="stylesheet" href="../styles/reset.css" />
+  <link rel="stylesheet" href="../styles/brand.css" />
+  <link rel="stylesheet" href="../styles/layout.css" />
+
+  <!-- Chapter-specific -->
+  <link rel="stylesheet" href="./styles/flex-direction-axes.css" />
+
+  <script defer src="../scripts/ui.js"></script>
+</head>
+
+<body>
+
+  <header class="site-header">
+    <div class="brand-bar">
+      <div class="title">Professor Solo · WebDevTnT</div>
+      <nav>
+        <a class="active">Lesson</a>
+        <a>Demos</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="site-main">
+    <article class="glass glass--dark demo-card">
+
+      <header class="demo-header">
+        <p class="demo-kicker">Chapter 03 · Flexbox Fluid Architecture</p>
+        <h1>Flex Direction & Axes · March of the Bots</h1>
+        <p class="demo-tagline">
+          Flex direction chooses the main axis and the walk order. Row vs column,
+          forward vs reverse — same bots, new path.
+        </p>
+      </header>
+
+      <!-- TABS -->
+      <div class="demo-tabs">
+        <button class="demo-tab active" data-panel="row-direction">Row direction</button>
+        <button class="demo-tab" data-panel="column-direction">Column direction</button>
+        <button class="demo-tab" data-panel="reverse-direction">Reverse directions</button>
+        <button class="demo-tab" data-panel="keep-learning">p.s. › Keep Learning</button>
+      </div>
+
+      <!-- ============================================================
+           PANEL 01 — ROW DIRECTION
+      ============================================================ -->
+      <section class="demo-panel active" id="row-direction">
+        <div class="demo-layout">
+
+          <div class="demo-preview">
+            <h2>Row: main axis runs left → right</h2>
+            <p>
+              The default direction is <code>row</code>. The main axis runs horizontally,
+              and the bots walk from left to right in source order.
+            </p>
+
+            <div class="flex-scene direction-scene scene-row">
+              <div class="axis-label axis-main">Main axis (row)</div>
+              <div class="axis-label axis-cross">Cross axis</div>
+
+              <div class="bot-track dir-row">
+                <div class="bot bot-1">
+                  <span class="bot-label">1</span>
+                </div>
+                <div class="bot bot-2">
+                  <span class="bot-label">2</span>
+                </div>
+                <div class="bot bot-3">
+                  <span class="bot-label">3</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="demo-code">
+            <h3>Key CSS</h3>
+            <pre><code>.bot-track {
+  display: flex;
+  gap: 1.25rem;
+}
+
+.dir-row {
+  flex-direction: row;
+}</code></pre>
+
+            <h3>HTML structure</h3>
+            <pre><code>&lt;div class="flex-scene scene-row"&gt;
+  &lt;div class="axis-label axis-main"&gt;Main axis (row)&lt;/div&gt;
+  &lt;div class="axis-label axis-cross"&gt;Cross axis&lt;/div&gt;
+
+  &lt;div class="bot-track dir-row"&gt;
+    &lt;div class="bot"&gt;1&lt;/div&gt;
+    &lt;div class="bot"&gt;2&lt;/div&gt;
+    &lt;div class="bot"&gt;3&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ============================================================
+           PANEL 02 — COLUMN DIRECTION
+      ============================================================ -->
+      <section class="demo-panel" id="column-direction">
+        <div class="demo-layout">
+
+          <div class="demo-preview">
+            <h2>Column: main axis runs top → bottom</h2>
+            <p>
+              With <code>flex-direction: column</code> the main axis rotates. The bots
+              now march vertically, but the cross axis becomes the horizontal.
+            </p>
+
+            <div class="flex-scene direction-scene scene-column">
+              <div class="axis-label axis-main">Main axis (column)</div>
+              <div class="axis-label axis-cross">Cross axis</div>
+
+              <div class="bot-track dir-column">
+                <div class="bot bot-1">
+                  <span class="bot-label">1</span>
+                </div>
+                <div class="bot bot-2">
+                  <span class="bot-label">2</span>
+                </div>
+                <div class="bot bot-3">
+                  <span class="bot-label">3</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="demo-code">
+            <h3>Key CSS</h3>
+            <pre><code>.bot-track {
+  display: flex;
+  gap: 1.25rem;
+}
+
+.dir-column {
+  flex-direction: column;
+}</code></pre>
+
+            <h3>HTML structure</h3>
+            <pre><code>&lt;div class="flex-scene scene-column"&gt;
+  &lt;div class="axis-label axis-main"&gt;Main axis (column)&lt;/div&gt;
+  &lt;div class="axis-label axis-cross"&gt;Cross axis&lt;/div&gt;
+
+  &lt;div class="bot-track dir-column"&gt;
+    &lt;div class="bot"&gt;1&lt;/div&gt;
+    &lt;div class="bot"&gt;2&lt;/div&gt;
+    &lt;div class="bot"&gt;3&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ============================================================
+           PANEL 03 — REVERSE DIRECTIONS
+      ============================================================ -->
+      <section class="demo-panel" id="reverse-direction">
+        <div class="demo-layout">
+
+          <div class="demo-preview">
+            <h2>Reverse: same axis, flipped walk order</h2>
+            <p>
+              The <code>-reverse</code> values keep the same main axis, but flip the
+              start and end. The source order stays 1 → 2 → 3, but the bots line up
+              in reverse.
+            </p>
+
+            <div class="flex-scene reverse-scene">
+              <div class="reverse-row">
+                <div class="track-label">row</div>
+                <div class="bot-track dir-row">
+                  <div class="bot bot-1"><span class="bot-label">1</span></div>
+                  <div class="bot bot-2"><span class="bot-label">2</span></div>
+                  <div class="bot bot-3"><span class="bot-label">3</span></div>
+                </div>
+              </div>
+
+              <div class="reverse-row">
+                <div class="track-label">row-reverse</div>
+                <div class="bot-track dir-row-reverse">
+                  <div class="bot bot-1"><span class="bot-label">1</span></div>
+                  <div class="bot bot-2"><span class="bot-label">2</span></div>
+                  <div class="bot bot-3"><span class="bot-label">3</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="demo-code">
+            <h3>Key CSS</h3>
+            <pre><code>.bot-track {
+  display: flex;
+  gap: 1.25rem;
+}
+
+.dir-row {
+  flex-direction: row;
+}
+
+.dir-row-reverse {
+  flex-direction: row-reverse;
+}</code></pre>
+
+            <h3>HTML structure</h3>
+            <pre><code>&lt;div class="flex-scene"&gt;
+  &lt;div class="reverse-row"&gt;
+    &lt;div class="track-label"&gt;row&lt;/div&gt;
+    &lt;div class="bot-track dir-row"&gt;…&lt;/div&gt;
+  &lt;/div&gt;
+
+  &lt;div class="reverse-row"&gt;
+    &lt;div class="track-label"&gt;row-reverse&lt;/div&gt;
+    &lt;div class="bot-track dir-row-reverse"&gt;…&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ============================================================
+           PANEL 04 — KEEP LEARNING
+      ============================================================ -->
+      <section class="demo-panel" id="keep-learning">
+        <div class="demo-layout demo-layout--stacked">
+          <div class="demo-preview">
+            <h2>p.s. › Keep Learning</h2>
+            <p>
+              Once you can see the main axis, reading Flexbox layouts becomes way easier.
+            </p>
+
+            <hr />
+
+            <h3>Try this in your own sandbox</h3>
+            <ul class="keep-list">
+              <li>
+                Take your favorite card layout and rewrite it twice: once with
+                <code>flex-direction: row</code>, once with <code>column</code>.
+                Identify the main and cross axis in each version.
+              </li>
+              <li>
+                Use <code>row-reverse</code> to flip the order of a nav bar without
+                changing the HTML. Then switch it back with <code>row</code> and use
+                the <code>order</code> property instead.
+              </li>
+              <li>
+                Combine <code>flex-direction</code> with <code>align-items</code> and
+                <code>justify-content</code> to see how “start” and “end” follow the
+                main axis.
+              </li>
+            </ul>
+
+            <h3>AI prompt you can steal</h3>
+            <p class="keep-prompt-label">Paste this into your AI assistant:</p>
+            <pre class="keep-prompt"><code>Build me a visual explainer of
+flex-direction and axes using three boxes.
+
+Show:
+- row vs column
+- row vs row-reverse
+Explain:
+- what the main and cross axes are
+- how the walk order changes (1,2,3)
+Give me HTML + CSS and a few
+questions I should be able to answer
+if I understand it.</code></pre>
+          </div>
+        </div>
+      </section>
+
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <span>Professor Solo · WebDevTnT</span>
+    <span class="muted">© 2025 Josh Solomon</span>
+  </footer>
+
+</body>
+
+</html>

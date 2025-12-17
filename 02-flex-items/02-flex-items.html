@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>02 · Flex Items · The Cast of Characters</title>
+
+  <!-- Shared styles -->
+  <link rel="stylesheet" href="../styles/reset.css" />
+  <link rel="stylesheet" href="../styles/brand.css" />
+  <link rel="stylesheet" href="../styles/layout.css" />
+
+  <!-- Chapter-specific -->
+  <link rel="stylesheet" href="./styles/flex-items.css" />
+
+  <script defer src="../scripts/ui.js"></script>
+</head>
+
+<body>
+
+  <header class="site-header">
+    <div class="brand-bar">
+      <div class="title">Professor Solo · WebDevTnT</div>
+      <nav>
+        <a class="active">Lesson</a>
+        <a>Demos</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="site-main">
+    <article class="glass glass--dark demo-card">
+
+      <header class="demo-header">
+        <p class="demo-kicker">Chapter 02 · Flexbox Fluid Architecture</p>
+        <h1>Flex Items · The Cast of Characters</h1>
+        <p class="demo-tagline">
+          A flex container only promotes its direct children. Everyone else is just along
+          for the ride unless you give them their own container.
+        </p>
+      </header>
+
+      <!-- TABS -->
+      <div class="demo-tabs">
+        <button class="demo-tab active" data-panel="block-children">Block children</button>
+        <button class="demo-tab" data-panel="flex-children">Flex children</button>
+        <button class="demo-tab" data-panel="who-promoted-you">Who promoted you?</button>
+        <button class="demo-tab" data-panel="keep-learning">p.s. › Keep Learning</button>
+      </div>
+
+      <!-- ============================================================
+           PANEL 01 — BLOCK CHILDREN
+      ============================================================ -->
+      <section class="demo-panel active" id="block-children">
+        <div class="demo-layout">
+
+          <div class="demo-preview">
+            <h2>Block children: nobody is a flex item</h2>
+            <p>
+              Here the parent is just a normal block container. The crates stack,
+              but nobody has flex powers yet — no badges, no negotiations.
+            </p>
+
+            <div class="flex-scene">
+              <div class="items-track items-block">
+                <div class="crate crate-a">
+                  <span class="crate-label">Crate A</span>
+                  <span class="crate-caption">Normal block child</span>
+                </div>
+                <div class="crate crate-b">
+                  <span class="crate-label">Crate B</span>
+                  <span class="crate-caption">Normal block child</span>
+                </div>
+                <div class="crate crate-c">
+                  <span class="crate-label">Crate C</span>
+                  <span class="crate-caption">Normal block child</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="demo-code">
+            <h3>Key CSS</h3>
+            <pre><code>.items-track {
+  /* normal block children */
+}
+
+.items-track .crate {
+  display: block;
+  width: min(11rem, 100%);
+  margin-bottom: 0.75rem;
+}</code></pre>
+
+            <h3>HTML structure</h3>
+            <pre><code>&lt;div class="flex-scene"&gt;
+  &lt;div class="items-track"&gt;
+    &lt;div class="crate"&gt;Crate A&lt;/div&gt;
+    &lt;div class="crate"&gt;Crate B&lt;/div&gt;
+    &lt;div class="crate"&gt;Crate C&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ============================================================
+           PANEL 02 — FLEX CHILDREN
+      ============================================================ -->
+      <section class="demo-panel" id="flex-children">
+        <div class="demo-layout">
+
+          <div class="demo-preview">
+            <h2>Flex children: direct kids get the badge</h2>
+            <p>
+              Switch the parent to <code>display: flex</code>. Now each direct child is a
+              flex item, wearing the badge and sharing the main axis.
+            </p>
+
+            <div class="flex-scene">
+              <div class="items-track items-flex">
+                <div class="crate crate-a">
+                  <span class="badge badge-flex-item">Flex item</span>
+                  <span class="crate-letter">A</span>
+                </div>
+                <div class="crate crate-b">
+                  <span class="badge badge-flex-item">Flex item</span>
+                  <span class="crate-letter">B</span>
+                </div>
+                <div class="crate crate-c">
+                  <span class="badge badge-flex-item">Flex item</span>
+                  <span class="crate-letter">C</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="demo-code">
+            <h3>Key CSS</h3>
+            <pre><code>.items-track {
+  display: flex;
+  gap: 1.25rem;
+}
+
+.items-track &gt; .crate {
+  /* direct children become flex items */
+  flex: 1 1 11rem;
+}</code></pre>
+
+            <h3>HTML structure</h3>
+            <pre><code>&lt;div class="flex-scene"&gt;
+  &lt;div class="items-track"&gt;
+    &lt;div class="crate"&gt;A&lt;/div&gt;
+    &lt;div class="crate"&gt;B&lt;/div&gt;
+    &lt;div class="crate"&gt;C&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ============================================================
+           PANEL 03 — WHO PROMOTED YOU? (NESTED)
+      ============================================================ -->
+      <section class="demo-panel" id="who-promoted-you">
+        <div class="demo-layout">
+
+          <div class="demo-preview">
+            <h2>Who promoted you? Direct children only.</h2>
+            <p>
+              Only the direct children of the flex container are flex items. Nested
+              crates inside those children are just normal block elements until you
+              give them their own flex container.
+            </p>
+
+            <div class="flex-scene">
+              <div class="items-track items-flex items-nested">
+                <div class="crate crate-a">
+                  <span class="badge badge-flex-item">Flex item</span>
+                  <span class="crate-letter">A</span>
+
+                  <div class="mini-crate">
+                    <span class="badge badge-not-item">Not a flex item</span>
+                    <span class="mini-label">Inner crate</span>
+                  </div>
+                </div>
+
+
+              </div>
+            </div>
+          </div>
+
+          <div class="demo-code">
+            <h3>Key CSS</h3>
+            <pre><code>.items-track {
+  display: flex;
+  gap: 1.25rem;
+}
+
+.items-track &gt; .crate {
+  /* these are the flex items */
+  flex: 1 1 11rem;
+}
+
+.mini-crate {
+  /* nested box inside a flex item */
+  display: block;
+}</code></pre>
+
+            <h3>HTML structure</h3>
+            <pre><code>&lt;div class="flex-scene"&gt;
+  &lt;div class="items-track"&gt;
+    &lt;div class="crate"&gt;
+      Flex item
+      &lt;div class="mini-crate"&gt;Inner crate&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ============================================================
+           PANEL 04 — KEEP LEARNING
+      ============================================================ -->
+      <section class="demo-panel" id="keep-learning">
+        <div class="demo-layout demo-layout--stacked">
+          <div class="demo-preview">
+            <h2>p.s. › Keep Learning</h2>
+            <p>
+              Once you can spot flex items at a glance, the rest of Flexbox gets
+              way less mysterious.
+            </p>
+
+            <hr />
+
+            <h3>Try this in your own sandbox</h3>
+            <ul class="keep-list">
+              <li>
+                Add another nested <code>.mini-crate</code> inside a different crate.
+                Does it suddenly become a flex item? Why not?
+              </li>
+              <li>
+                Give <code>.items-track</code> a background color and then add a second
+                flex container somewhere else on the page. Compare which children
+                get the flex item badge.
+              </li>
+              <li>
+                Turn <code>.mini-crate</code> into a flex container too and watch how
+                it becomes a flex item of one container and a flex container for its
+                own children at the same time.
+              </li>
+            </ul>
+
+            <h3>AI prompt you can steal</h3>
+            <p class="keep-prompt-label">Paste this into your AI assistant:</p>
+            <pre class="keep-prompt"><code>Teach me flex items by building
+a tiny "warehouse of crates" scene.
+
+Requirements:
+- One flex container with three children.
+- One child that contains a nested crate.
+- Labels showing who is a flex item and who isn't.
+- An explanation of how I could turn the nested crate
+  into both a flex item and a flex container.</code></pre>
+          </div>
+        </div>
+      </section>
+
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <span>Professor Solo · WebDevTnT</span>
+    <span class="muted">© 2025 Josh Solomon</span>
+  </footer>
+
+</body>
+
+</html>

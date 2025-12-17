@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>05 · Grow · Shrink · Basis · Flexbox Space Math</title>
+
+  <!-- Shared styles -->
+  <link rel="stylesheet" href="../styles/reset.css" />
+  <link rel="stylesheet" href="../styles/brand.css" />
+  <link rel="stylesheet" href="../styles/layout.css" />
+
+  <!-- Chapter-specific -->
+  <link rel="stylesheet" href="./styles/flex-grow-shrink-basis.css" />
+
+  <script defer src="../scripts/ui.js"></script>
+</head>
+
+<body>
+
+  <header class="site-header">
+    <div class="brand-bar">
+      <div class="title">Professor Solo · WebDevTnT</div>
+      <nav>
+        <a class="active">Lesson</a>
+        <a>Demos</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="site-main">
+    <article class="glass glass--dark demo-card">
+
+      <header class="demo-header">
+        <p class="demo-kicker">Chapter 05 · Flexbox Fluid Architecture</p>
+        <h1>Grow · Shrink · Basis · Flexbox Space Math</h1>
+        <p class="demo-tagline">
+          <code>flex-basis</code> sets the starting size. <code>flex-grow</code>
+          claims extra space. <code>flex-shrink</code> decides who slims down first
+          when things get tight.
+        </p>
+      </header>
+
+      <!-- TABS -->
+      <div class="demo-tabs">
+        <button class="demo-tab active" data-panel="basis-first">Basis first</button>
+        <button class="demo-tab" data-panel="grow-extra">Grow: extra space</button>
+        <button class="demo-tab" data-panel="shrink-tight">Shrink: tight space</button>
+        <button class="demo-tab" data-panel="keep-learning">p.s. › Keep Learning</button>
+      </div>
+
+      <!-- ============================================================
+           PANEL 01 — BASIS FIRST
+      ============================================================ -->
+      <section class="demo-panel active" id="basis-first">
+        <div class="demo-layout">
+
+          <div class="demo-preview">
+            <h2>Basis: the starting size of each item</h2>
+            <p>
+              <code>flex-basis</code> is the preferred size of a flex item on the
+              main axis. With <code>flex: 0 0 9rem</code> each slot asks for
+              <code>9rem</code> of space and won’t grow or shrink.
+            </p>
+
+            <div class="flex-scene flex-math-scene scene-basis">
+              <div class="slot-track track-basis">
+                <div class="slot slot-a">
+                  <span class="slot-main">A</span>
+                </div>
+                <div class="slot slot-b">
+                  <span class="slot-main">B</span>
+                </div>
+                <div class="slot slot-c">
+                  <span class="slot-main">C</span>
+                </div>
+              </div>
+              <p class="slot-legend">
+                Each slot: <code>flex: 0 0 9rem;</code>
+              </p>
+            </div>
+          </div>
+
+          <div class="demo-code">
+            <h3>Key CSS</h3>
+            <pre><code>.slot-track {
+  display: flex;
+  gap: 1.5rem;
+  justify-content: space-between;
+}
+
+.track-basis .slot {
+  flex: 0 0 9rem;
+}</code></pre>
+
+            <h3>HTML structure</h3>
+            <pre><code>&lt;div class="flex-scene"&gt;
+  &lt;div class="slot-track track-basis"&gt;
+    &lt;div class="slot"&gt;A&lt;/div&gt;
+    &lt;div class="slot"&gt;B&lt;/div&gt;
+    &lt;div class="slot"&gt;C&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;p class="slot-legend"&gt;Each slot: flex: 0 0 9rem;&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ============================================================
+           PANEL 02 — GROW: EXTRA SPACE
+      ============================================================ -->
+      <section class="demo-panel" id="grow-extra">
+        <div class="demo-layout">
+
+          <div class="demo-preview">
+            <h2>Grow: who claims the leftover space</h2>
+            <p>
+              All three slots start from the same basis, but their
+              <code>flex-grow</code> values are different. Higher grow means a
+              bigger slice of the extra space.
+            </p>
+
+            <div class="flex-scene flex-math-scene scene-grow">
+              <div class="slot-track track-grow">
+                <div class="slot slot-a grow-0">
+                  <span class="slot-main">A</span>
+                  <span class="slot-tag">grow: 0</span>
+                </div>
+                <div class="slot slot-b grow-1">
+                  <span class="slot-main">B</span>
+                  <span class="slot-tag">grow: 1</span>
+                </div>
+                <div class="slot slot-c grow-2">
+                  <span class="slot-main">C</span>
+                  <span class="slot-tag">grow: 2</span>
+                </div>
+              </div>
+              <p class="slot-legend">
+                All slots: <code>flex-basis: 7rem;</code> &middot;
+                <code>flex-shrink: 1;</code> &mdash; only <code>flex-grow</code> changes.
+              </p>
+            </div>
+          </div>
+
+          <div class="demo-code">
+            <h3>Key CSS</h3>
+            <pre><code>.track-grow .slot {
+  flex-basis: 7rem;
+  flex-shrink: 1;
+}
+
+.track-grow .grow-0 { flex-grow: 0; }
+.track-grow .grow-1 { flex-grow: 1; }
+.track-grow .grow-2 { flex-grow: 2; }</code></pre>
+
+            <h3>HTML structure</h3>
+            <pre><code>&lt;div class="flex-scene"&gt;
+  &lt;div class="slot-track track-grow"&gt;
+    &lt;div class="slot grow-0"&gt;A&lt;/div&gt;
+    &lt;div class="slot grow-1"&gt;B&lt;/div&gt;
+    &lt;div class="slot grow-2"&gt;C&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;p class="slot-legend"&gt;All slots: flex-basis: 7rem; flex-shrink: 1;&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ============================================================
+           PANEL 03 — SHRINK: TIGHT SPACE
+      ============================================================ -->
+      <section class="demo-panel" id="shrink-tight">
+        <div class="demo-layout">
+
+          <div class="demo-preview">
+            <h2>Shrink: who gives up space first</h2>
+            <p>
+              When the track is narrower than the sum of all bases,
+              <code>flex-shrink</code> controls who slims down more. A shrink value
+              of zero means “do not shrink me.”
+            </p>
+
+            <div class="flex-scene flex-math-scene scene-shrink">
+              <div class="slot-track track-shrink">
+                <div class="slot slot-a shrink-0">
+                  <span class="slot-main">A</span>
+                  <span class="slot-tag">shrink: 0</span>
+                </div>
+                <div class="slot slot-b shrink-1">
+                  <span class="slot-main">B</span>
+                  <span class="slot-tag">shrink: 1</span>
+                </div>
+                <div class="slot slot-c shrink-2">
+                  <span class="slot-main">C</span>
+                  <span class="slot-tag">shrink: 2</span>
+                </div>
+              </div>
+              <p class="slot-legend">
+                All slots: <code>flex-grow: 0;</code> &middot;
+                <code>flex-basis: 8rem;</code> &mdash; only <code>flex-shrink</code> changes.
+              </p>
+            </div>
+          </div>
+
+          <div class="demo-code">
+            <h3>Key CSS</h3>
+            <pre><code>.scene-shrink .slot-track {
+  max-width: 420px;      /* tighter than 3 × 8rem */
+}
+
+.track-shrink .slot {
+  flex-grow: 0;
+  flex-basis: 8rem;
+}
+
+.track-shrink .shrink-0 { flex-shrink: 0; }
+.track-shrink .shrink-1 { flex-shrink: 1; }
+.track-shrink .shrink-2 { flex-shrink: 2; }</code></pre>
+
+            <h3>HTML structure</h3>
+            <pre><code>&lt;div class="flex-scene scene-shrink"&gt;
+  &lt;div class="slot-track track-shrink"&gt;
+    &lt;div class="slot shrink-0"&gt;A&lt;/div&gt;
+    &lt;div class="slot shrink-1"&gt;B&lt;/div&gt;
+    &lt;div class="slot shrink-2"&gt;C&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;p class="slot-legend"&gt;All slots: flex-grow: 0; flex-basis: 8rem;&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ============================================================
+           PANEL 04 — KEEP LEARNING
+      ============================================================ -->
+      <section class="demo-panel" id="keep-learning">
+        <div class="demo-layout demo-layout--stacked">
+          <div class="demo-preview">
+            <h2>p.s. › Keep Learning</h2>
+            <p>
+              Once you see grow, shrink, and basis as a little space-budget formula,
+              Flexbox layouts stop being mysterious and start being predictable.
+            </p>
+
+            <hr />
+
+            <h3>Try this in your own sandbox</h3>
+            <ul class="keep-list">
+              <li>
+                Start with three equal cards using <code>flex: 0 0 10rem</code>.
+                Switch one card to <code>flex: 1 0 10rem</code> and predict how much
+                it will grow compared to the others.
+              </li>
+              <li>
+                Build a toolbar whose icons use <code>flex: 0 0 auto</code> and one
+                search field with <code>flex: 1 0 12rem</code>. Resize the window and
+                watch who flexes.
+              </li>
+              <li>
+                Create a row of three boxes with <code>flex-basis: 10rem</code> but
+                different <code>flex-shrink</code> values. Slowly reduce the container
+                width and track which one starts collapsing first.
+              </li>
+            </ul>
+
+            <h3>AI prompt you can steal</h3>
+            <p class="keep-prompt-label">Paste this into your AI assistant:</p>
+            <pre class="keep-prompt"><code>Help me drill flex-grow,
+flex-shrink, and flex-basis.
+
+Give me:
+- Three different flex item setups
+  with clear flex: grow shrink basis
+  values written out.
+- A written explanation of how the
+  extra space and the missing space
+  get divided up in each case.
+- One small layout challenge where
+  I have to choose flex values to
+  match a target diagram.</code></pre>
+          </div>
+        </div>
+      </section>
+
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <span>Professor Solo · WebDevTnT</span>
+    <span class="muted">© 2025 Josh Solomon</span>
+  </footer>
+
+</body>
+
+</html>

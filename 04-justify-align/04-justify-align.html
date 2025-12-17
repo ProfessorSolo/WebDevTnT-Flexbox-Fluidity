@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>04 · Justify & Align · Flexbox Positioning Feel</title>
+
+  <!-- Shared styles -->
+  <link rel="stylesheet" href="../styles/reset.css" />
+  <link rel="stylesheet" href="../styles/brand.css" />
+  <link rel="stylesheet" href="../styles/layout.css" />
+
+  <!-- Chapter-specific -->
+  <link rel="stylesheet" href="./styles/flex-justify-align.css" />
+
+  <script defer src="../scripts/ui.js"></script>
+</head>
+
+<body>
+
+  <header class="site-header">
+    <div class="brand-bar">
+      <div class="title">Professor Solo · WebDevTnT</div>
+      <nav>
+        <a class="active">Lesson</a>
+        <a>Demos</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="site-main">
+    <article class="glass glass--dark demo-card">
+
+      <header class="demo-header">
+        <p class="demo-kicker">Chapter 04 · Flexbox Fluid Architecture</p>
+        <h1>Justify & Align · Flexbox Positioning Feel</h1>
+        <p class="demo-tagline">
+          Two properties, two axes. Justify controls how items sit on the main axis;
+          align controls how they rest on the cross axis.
+        </p>
+      </header>
+
+      <!-- TABS -->
+      <div class="demo-tabs">
+        <button class="demo-tab active" data-panel="justify-main">Justify: main axis</button>
+        <button class="demo-tab" data-panel="align-cross">Align: cross axis</button>
+        <button class="demo-tab" data-panel="swap-axis">Swap the axis</button>
+        <button class="demo-tab" data-panel="keep-learning">p.s. › Keep Learning</button>
+      </div>
+
+      <!-- ============================================================
+           PANEL 01 — JUSTIFY: MAIN AXIS
+      ============================================================ -->
+      <section class="demo-panel active" id="justify-main">
+        <div class="demo-layout">
+
+          <div class="demo-preview">
+            <h2>Justify: how bots spread on the main axis</h2>
+            <p>
+              With a row direction, <code>justify-content</code> moves the bots
+              along the horizontal main axis: packed at the start, centered, or
+              spaced out.
+            </p>
+
+            <div class="flex-scene ja-scene">
+              <div class="ja-row">
+                <div class="track-label">flex-start</div>
+                <div class="bot-track ja-main-start">
+                  <div class="bot bot-1"><span class="bot-label">1</span></div>
+                  <div class="bot bot-2"><span class="bot-label">2</span></div>
+                  <div class="bot bot-3"><span class="bot-label">3</span></div>
+                </div>
+              </div>
+
+              <div class="ja-row">
+                <div class="track-label">center</div>
+                <div class="bot-track ja-main-center">
+                  <div class="bot bot-1"><span class="bot-label">1</span></div>
+                  <div class="bot bot-2"><span class="bot-label">2</span></div>
+                  <div class="bot bot-3"><span class="bot-label">3</span></div>
+                </div>
+              </div>
+
+              <div class="ja-row">
+                <div class="track-label">space-between</div>
+                <div class="bot-track ja-main-between">
+                  <div class="bot bot-1"><span class="bot-label">1</span></div>
+                  <div class="bot bot-2"><span class="bot-label">2</span></div>
+                  <div class="bot bot-3"><span class="bot-label">3</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="demo-code">
+            <h3>Key CSS</h3>
+            <pre><code>.bot-track {
+  display: flex;
+  flex-direction: row;
+  gap: 1.25rem;
+}
+
+.ja-main-start {
+  justify-content: flex-start;
+}
+
+.ja-main-center {
+  justify-content: center;
+}
+
+.ja-main-between {
+  justify-content: space-between;
+}</code></pre>
+
+            <h3>HTML structure</h3>
+            <pre><code>&lt;div class="flex-scene"&gt;
+  &lt;div class="ja-row"&gt;
+    &lt;div class="track-label"&gt;flex-start&lt;/div&gt;
+    &lt;div class="bot-track ja-main-start"&gt;…&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;!-- more rows --&gt;
+&lt;/div&gt;</code></pre>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ============================================================
+           PANEL 02 — ALIGN: CROSS AXIS
+      ============================================================ -->
+      <section class="demo-panel" id="align-cross">
+        <div class="demo-layout">
+
+          <div class="demo-preview">
+            <h2>Align: how bots rest on the cross axis</h2>
+            <p>
+              With a row direction, the cross axis is vertical. <code>align-items</code>
+              slides the bots top, middle, or bottom inside a taller track.
+            </p>
+
+            <div class="flex-scene ja-scene align-scene">
+              <div class="ja-row">
+                <div class="track-label">flex-start</div>
+                <div class="bot-track ja-cross-start">
+                  <div class="bot bot-1"><span class="bot-label">1</span></div>
+                  <div class="bot bot-2"><span class="bot-label">2</span></div>
+                  <div class="bot bot-3"><span class="bot-label">3</span></div>
+                </div>
+              </div>
+
+              <div class="ja-row">
+                <div class="track-label">center</div>
+                <div class="bot-track ja-cross-center">
+                  <div class="bot bot-1"><span class="bot-label">1</span></div>
+                  <div class="bot bot-2"><span class="bot-label">2</span></div>
+                  <div class="bot bot-3"><span class="bot-label">3</span></div>
+                </div>
+              </div>
+
+              <div class="ja-row">
+                <div class="track-label">flex-end</div>
+                <div class="bot-track ja-cross-end">
+                  <div class="bot bot-1"><span class="bot-label">1</span></div>
+                  <div class="bot bot-2"><span class="bot-label">2</span></div>
+                  <div class="bot bot-3"><span class="bot-label">3</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="demo-code">
+            <h3>Key CSS</h3>
+            <pre><code>.bot-track {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+}
+
+.align-scene .bot-track {
+  min-height: 7.5rem;
+}
+
+.ja-cross-start {
+  align-items: flex-start;
+}
+
+.ja-cross-center {
+  align-items: center;
+}
+
+.ja-cross-end {
+  align-items: flex-end;
+}</code></pre>
+
+            <h3>HTML structure</h3>
+            <pre><code>&lt;div class="flex-scene align-scene"&gt;
+  &lt;div class="ja-row"&gt;
+    &lt;div class="track-label"&gt;flex-start&lt;/div&gt;
+    &lt;div class="bot-track ja-cross-start"&gt;…&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;!-- more rows --&gt;
+&lt;/div&gt;</code></pre>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ============================================================
+           PANEL 03 — SWAP THE AXIS
+      ============================================================ -->
+      <section class="demo-panel" id="swap-axis">
+        <div class="demo-layout">
+
+          <div class="demo-preview">
+            <h2>Swap the axis: same words, new directions</h2>
+            <p>
+              When you change <code>flex-direction</code> to <code>column</code>, the
+              main axis rotates. <code>justify-content</code> still follows the main
+              axis; <code>align-items</code> still follows the cross axis.
+            </p>
+
+            <div class="flex-scene ja-scene swap-scene">
+              <div class="swap-column">
+                <div class="swap-label">row</div>
+                <div class="bot-track swap-row">
+                  <div class="bot bot-1"><span class="bot-label">1</span></div>
+                  <div class="bot bot-2"><span class="bot-label">2</span></div>
+                  <div class="bot bot-3"><span class="bot-label">3</span></div>
+                </div>
+              </div>
+
+              <div class="swap-column">
+                <div class="swap-label">column</div>
+                <div class="bot-track swap-column-track">
+                  <div class="bot bot-1"><span class="bot-label">1</span></div>
+                  <div class="bot bot-2"><span class="bot-label">2</span></div>
+                  <div class="bot bot-3"><span class="bot-label">3</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="demo-code">
+            <h3>Key CSS</h3>
+            <pre><code>.swap-row {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.swap-column-track {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between; /* now vertical */
+  align-items: center;            /* now horizontal */
+}</code></pre>
+
+            <h3>HTML structure</h3>
+            <pre><code>&lt;div class="flex-scene swap-scene"&gt;
+  &lt;div class="swap-column"&gt;
+    &lt;div class="swap-label"&gt;row&lt;/div&gt;
+    &lt;div class="bot-track swap-row"&gt;…&lt;/div&gt;
+  &lt;/div&gt;
+
+  &lt;div class="swap-column"&gt;
+    &lt;div class="swap-label"&gt;column&lt;/div&gt;
+    &lt;div class="bot-track swap-column-track"&gt;…&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ============================================================
+           PANEL 04 — KEEP LEARNING
+      ============================================================ -->
+      <section class="demo-panel" id="keep-learning">
+        <div class="demo-layout demo-layout--stacked">
+          <div class="demo-preview">
+            <h2>p.s. › Keep Learning</h2>
+            <p>
+              If you remember “justify = main axis” and “align = cross axis,”
+              Flexbox stops feeling random and starts feeling musical.
+            </p>
+
+            <hr />
+
+            <h3>Try this in your own sandbox</h3>
+            <ul class="keep-list">
+              <li>
+                Take a nav bar and wire up buttons to switch between
+                <code>justify-content: flex-start</code>, <code>center</code>,
+                and <code>space-between</code>. Watch how only the gaps change.
+              </li>
+              <li>
+                Give a flex container a fixed height and slide items around with
+                <code>align-items</code>. Then switch to <code>flex-direction: column</code>
+                and predict which way they’ll move before you refresh.
+              </li>
+              <li>
+                Combine <code>justify-content</code>, <code>align-items</code>, and
+                <code>gap</code> to recreate three common layouts: nav bar, hero
+                with button, and card grid.
+              </li>
+            </ul>
+
+            <h3>AI prompt you can steal</h3>
+            <p class="keep-prompt-label">Paste this into your AI assistant:</p>
+            <pre class="keep-prompt"><code>Help me practice justify-content
+and align-items.
+
+Give me:
+- A row-based example with 3 boxes
+  using 3 different justify-content values.
+- A tall row-based example that shows
+  3 different align-items values.
+- The same setups repeated with
+  flex-direction: column.
+
+Explain in plain language what changed
+on the main vs cross axis each time.</code></pre>
+          </div>
+        </div>
+      </section>
+
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <span>Professor Solo · WebDevTnT</span>
+    <span class="muted">© 2025 Josh Solomon</span>
+  </footer>
+
+</body>
+
+</html>

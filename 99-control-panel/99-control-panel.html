@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>99 · Flexbox Control Room · All the Knobs</title>
+
+  <!-- Shared styles -->
+  <link rel="stylesheet" href="../styles/reset.css" />
+  <link rel="stylesheet" href="../styles/brand.css" />
+  <link rel="stylesheet" href="../styles/layout.css" />
+
+  <!-- Chapter-specific -->
+  <link rel="stylesheet" href="./styles/flex-control-panel.css" />
+
+  <script defer src="../scripts/ui.js"></script>
+  <script defer src="./scripts/flex-control-panel.js"></script>
+</head>
+
+<body>
+
+  <header class="site-header">
+    <div class="brand-bar">
+      <div class="title">Professor Solo · WebDevTnT</div>
+      <nav>
+        <a class="active">Lesson</a>
+        <a>Demos</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="site-main">
+    <article class="glass glass--dark demo-card">
+
+      <header class="demo-header">
+        <p class="demo-kicker">Chapter 99 · Flexbox Fluid Architecture</p>
+        <h1>Flexbox Control Room · All the Knobs</h1>
+        <p class="demo-tagline">
+          One track, many dials. Change direction, wrapping, alignment, gap, and
+          item flex values to see how all the pieces work together.
+        </p>
+      </header>
+
+      <!-- TABS -->
+      <div class="demo-tabs">
+        <button class="demo-tab active" data-panel="control-room">Control room</button>
+        <button class="demo-tab" data-panel="keep-learning">p.s. › Keep Learning</button>
+      </div>
+
+      <!-- ============================================================
+           PANEL 01 — CONTROL ROOM
+      ============================================================ -->
+      <section class="demo-panel active" id="control-room">
+        <div class="demo-layout">
+
+          <div class="demo-preview">
+            <h2>Flexbox control room</h2>
+            <p>
+              Use the panel on the left to tweak the flex container. The crates
+              on the right respond in real time, along with the CSS snippet below.
+            </p>
+
+            <div class="control-room">
+              <!-- Control panel -->
+              <section class="control-panel" aria-label="Flex controls">
+                <h3 class="control-heading">Container</h3>
+
+                <div class="control-group">
+                  <label for="ctrl-direction">Direction</label>
+                  <select id="ctrl-direction">
+                    <option value="row">row (horizontal)</option>
+                    <option value="row-reverse">row-reverse</option>
+                    <option value="column">column (vertical)</option>
+                    <option value="column-reverse">column-reverse</option>
+                  </select>
+                </div>
+
+                <div class="control-group">
+                  <label for="ctrl-wrap">Wrap</label>
+                  <select id="ctrl-wrap">
+                    <option value="nowrap">nowrap (single line)</option>
+                    <option value="wrap">wrap</option>
+                    <option value="wrap-reverse">wrap-reverse</option>
+                  </select>
+                </div>
+
+                <div class="control-group">
+                  <label for="ctrl-justify">Justify (main axis)</label>
+                  <select id="ctrl-justify">
+                    <option value="flex-start">flex-start</option>
+                    <option value="center">center</option>
+                    <option value="flex-end">flex-end</option>
+                    <option value="space-between">space-between</option>
+                    <option value="space-around">space-around</option>
+                    <option value="space-evenly">space-evenly</option>
+                  </select>
+                </div>
+
+                <div class="control-group">
+                  <label for="ctrl-align">Align (cross axis)</label>
+                  <select id="ctrl-align">
+                    <option value="stretch">stretch</option>
+                    <option value="flex-start">flex-start</option>
+                    <option value="center" selected>center</option>
+                    <option value="flex-end">flex-end</option>
+                  </select>
+                </div>
+
+                <div class="control-group">
+                  <label for="ctrl-gap">Gap</label>
+                  <select id="ctrl-gap">
+                    <option value="0rem">0 (no gap)</option>
+                    <option value="0.5rem">0.5rem</option>
+                    <option value="1rem" selected>1rem</option>
+                    <option value="1.5rem">1.5rem</option>
+                  </select>
+                </div>
+
+                <h3 class="control-heading">Items</h3>
+
+                <fieldset class="control-group control-group--radio">
+                  <legend>Flex behavior</legend>
+                  <label class="radio-option">
+                    <input type="radio" name="flex-mode" value="equal" checked />
+                    Equal width: <code>flex: 1 1 8rem</code>
+                  </label>
+                  <label class="radio-option">
+                    <input type="radio" name="flex-mode" value="grow-middle" />
+                    Middle grows: <code>A,B flex: 1 1 8rem · C flex: 2 1 10rem</code>
+                  </label>
+                  <label class="radio-option">
+                    <input type="radio" name="flex-mode" value="shrink-last" />
+                    Last resists shrink: <code>C flex-shrink: 0</code>
+                  </label>
+                </fieldset>
+
+                <div class="control-hint">
+                  Tip: try switching direction to <code>column</code> and see how
+                  justify/align swap roles with the axes.
+                </div>
+              </section>
+
+              <!-- Stage -->
+              <section class="control-stage" aria-label="Flex preview">
+                <div class="control-scene">
+                  <div id="control-track" class="control-track">
+                    <div class="crate crate-a">
+                      <span class="crate-label">A</span>
+                    </div>
+                    <div class="crate crate-b">
+                      <span class="crate-label">B</span>
+                    </div>
+                    <div class="crate crate-c">
+                      <span class="crate-label">C</span>
+                    </div>
+                    <div class="crate crate-d">
+                      <span class="crate-label">D</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="live-css-block">
+                  <h3 class="live-css-heading">Live CSS</h3>
+                  <pre class="live-css"><code id="live-css"></code></pre>
+                </div>
+              </section>
+            </div>
+          </div>
+
+          <div class="demo-code">
+            <h3>Key CSS (core idea)</h3>
+            <pre><code>#control-track {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+}
+
+.crate {
+  flex: 1 1 8rem;
+}</code></pre>
+
+            <h3>Key JS (wire the knobs)</h3>
+            <pre><code>const state = {
+  direction: "row",
+  wrap: "wrap",
+  justify: "center",
+  align: "center",
+  gap: "1rem",
+  mode: "equal",
+};
+
+function updateScene() {
+  // apply state to #control-track and crates
+  // then regenerate the CSS snippet
+}</code></pre>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ============================================================
+           PANEL 02 — KEEP LEARNING
+      ============================================================ -->
+      <section class="demo-panel" id="keep-learning">
+        <div class="demo-layout demo-layout--stacked">
+          <div class="demo-preview">
+            <h2>p.s. › Keep Learning</h2>
+            <p>
+              This control room is basically a mini Flexbox playground. If you can
+              predict what each knob will do before you touch it, you’re fluent.
+            </p>
+
+            <hr />
+
+            <h3>Challenges for mastery</h3>
+            <ul class="keep-list">
+              <li>
+                Pick a layout from a real site (hero, nav bar, card grid) and see
+                if you can match it using only the knobs in this panel.
+              </li>
+              <li>
+                For each combination you like, copy the live CSS snippet and paste
+                it into a sandbox. Then try to recreate it from memory.
+              </li>
+              <li>
+                Practice predicting the effect of a change before you make it:
+                say it out loud (“main axis, justify center, gap larger”) and then
+                confirm in the control room.
+              </li>
+            </ul>
+
+            <h3>AI prompt you can steal</h3>
+            <p class="keep-prompt-label">Paste this into your AI assistant:</p>
+            <pre class="keep-prompt"><code>Give me 5 small layout
+challenges that I can solve with
+a Flexbox control panel.
+
+For each challenge:
+- Describe the layout goal
+  (nav, hero, cards, etc.)
+- Tell me which flex properties
+  matter most (direction, wrap,
+  justify, align, flex, gap)
+- Give me the expected CSS for
+  the container and for the
+  flex items.</code></pre>
+          </div>
+        </div>
+      </section>
+
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <span>Professor Solo · WebDevTnT</span>
+    <span class="muted">© 2025 Josh Solomon</span>
+  </footer>
+
+</body>
+
+</html>

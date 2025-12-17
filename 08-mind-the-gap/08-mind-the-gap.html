@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>08 · Mind the Gap · Flexbox Spacing Without Drama</title>
+
+  <!-- Shared styles -->
+  <link rel="stylesheet" href="../styles/reset.css" />
+  <link rel="stylesheet" href="../styles/brand.css" />
+  <link rel="stylesheet" href="../styles/layout.css" />
+
+  <!-- Chapter-specific -->
+  <link rel="stylesheet" href="./styles/flex-gap.css" />
+
+  <script defer src="../scripts/ui.js"></script>
+</head>
+
+<body>
+
+  <header class="site-header">
+    <div class="brand-bar">
+      <div class="title">Professor Solo · WebDevTnT</div>
+      <nav>
+        <a class="active">Lesson</a>
+        <a>Demos</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="site-main">
+    <article class="glass glass--dark demo-card">
+
+      <header class="demo-header">
+        <p class="demo-kicker">Chapter 07 · Flexbox Fluid Architecture</p>
+        <h1>Mind the Gap · Flexbox Spacing Without Drama</h1>
+        <p class="demo-tagline">
+          <code>gap</code> adds space between flex items without stacking margins.
+          Use it to separate tiles on the main axis, cross axis, or both.
+        </p>
+      </header>
+
+      <!-- TABS -->
+      <div class="demo-tabs">
+        <button class="demo-tab active" data-panel="no-gap">No gap</button>
+        <button class="demo-tab" data-panel="with-gap">Gap: clean spacing</button>
+        <button class="demo-tab" data-panel="row-column-gap">Row vs column gap</button>
+        <button class="demo-tab" data-panel="keep-learning">p.s. › Keep Learning</button>
+      </div>
+
+      <!-- ============================================================
+           PANEL 01 — NO GAP
+      ============================================================ -->
+      <section class="demo-panel active" id="no-gap">
+        <div class="demo-layout">
+
+          <div class="demo-preview">
+            <h2>No gap: margins doing all the work</h2>
+            <p>
+              Here the tiles are spaced using margins. It works, but we get
+              stacked edges at the outside as each tile adds its own margin.
+            </p>
+
+            <div class="flex-scene gap-scene scene-no-gap">
+              <div class="tile-track track-no-gap">
+                <div class="tile tile-1"><span class="tile-label">1</span></div>
+                <div class="tile tile-2"><span class="tile-label">2</span></div>
+                <div class="tile tile-3"><span class="tile-label">3</span></div>
+                <div class="tile tile-4"><span class="tile-label">4</span></div>
+              </div>
+              <p class="tile-legend">
+                Track: <code>display: flex;</code> &middot;
+                Tiles use <code>margin-right</code> for spacing.
+              </p>
+            </div>
+          </div>
+
+          <div class="demo-code">
+            <h3>Key CSS</h3>
+            <pre><code>.tile-track {
+  display: flex;
+}
+
+.track-no-gap .tile {
+  margin-right: 0.75rem;
+}
+
+/* remove trailing margin on the last one */
+.track-no-gap .tile:last-child {
+  margin-right: 0;
+}</code></pre>
+
+            <h3>HTML structure</h3>
+            <pre><code>&lt;div class="flex-scene scene-no-gap"&gt;
+  &lt;div class="tile-track track-no-gap"&gt;
+    &lt;div class="tile"&gt;1&lt;/div&gt;
+    &lt;div class="tile"&gt;2&lt;/div&gt;
+    &lt;div class="tile"&gt;3&lt;/div&gt;
+    &lt;div class="tile"&gt;4&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ============================================================
+           PANEL 02 — GAP: CLEAN SPACING
+      ============================================================ -->
+      <section class="demo-panel" id="with-gap">
+        <div class="demo-layout">
+
+          <div class="demo-preview">
+            <h2>Gap: clean space between tiles</h2>
+            <p>
+              With <code>gap</code> the flex container owns the spacing. Tiles
+              don’t need margins, and the outer edges stay flush with the track.
+            </p>
+
+            <div class="flex-scene gap-scene scene-gap">
+              <div class="tile-track track-gap">
+                <div class="tile tile-1"><span class="tile-label">1</span></div>
+                <div class="tile tile-2"><span class="tile-label">2</span></div>
+                <div class="tile tile-3"><span class="tile-label">3</span></div>
+                <div class="tile tile-4"><span class="tile-label">4</span></div>
+              </div>
+              <p class="tile-legend">
+                Track: <code>display: flex;</code> &middot;
+                <code>gap: 0.75rem;</code> &mdash; no margins on tiles.
+              </p>
+            </div>
+          </div>
+
+          <div class="demo-code">
+            <h3>Key CSS</h3>
+            <pre><code>.track-gap {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.track-gap .tile {
+  margin: 0;  /* let gap handle spacing */
+}</code></pre>
+
+            <h3>HTML structure</h3>
+            <pre><code>&lt;div class="flex-scene scene-gap"&gt;
+  &lt;div class="tile-track track-gap"&gt;
+    &lt;div class="tile"&gt;1&lt;/div&gt;
+    &lt;div class="tile"&gt;2&lt;/div&gt;
+    &lt;div class="tile"&gt;3&lt;/div&gt;
+    &lt;div class="tile"&gt;4&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ============================================================
+           PANEL 03 — ROW VS COLUMN GAP
+      ============================================================ -->
+      <section class="demo-panel" id="row-column-gap">
+        <div class="demo-layout">
+
+          <div class="demo-preview">
+            <h2>Row vs column gap: two axes, two controls</h2>
+            <p>
+              In wrapped flex layouts, <code>row-gap</code> controls the space
+              between rows, while <code>column-gap</code> controls the space
+              between columns.
+            </p>
+
+            <div class="flex-scene gap-scene scene-rc-gap">
+              <div class="rc-column">
+                <div class="rc-label">gap: 0.75rem;</div>
+                <div class="tile-track rc-track rc-gap-both">
+                  <div class="tile tile-1"><span class="tile-label">1</span></div>
+                  <div class="tile tile-2"><span class="tile-label">2</span></div>
+                  <div class="tile tile-3"><span class="tile-label">3</span></div>
+                  <div class="tile tile-4"><span class="tile-label">4</span></div>
+                  <div class="tile tile-5"><span class="tile-label">5</span></div>
+                  <div class="tile tile-6"><span class="tile-label">6</span></div>
+                </div>
+              </div>
+
+              <div class="rc-column">
+                <div class="rc-label">row-gap: 0.9rem; column-gap: 0.4rem;</div>
+                <div class="tile-track rc-track rc-gap-split">
+                  <div class="tile tile-1"><span class="tile-label">1</span></div>
+                  <div class="tile tile-2"><span class="tile-label">2</span></div>
+                  <div class="tile tile-3"><span class="tile-label">3</span></div>
+                  <div class="tile tile-4"><span class="tile-label">4</span></div>
+                  <div class="tile tile-5"><span class="tile-label">5</span></div>
+                  <div class="tile tile-6"><span class="tile-label">6</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="demo-code">
+            <h3>Key CSS</h3>
+            <pre><code>.rc-track {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.rc-gap-both {
+  gap: 0.75rem;
+}
+
+.rc-gap-split {
+  row-gap: 0.9rem;
+  column-gap: 0.4rem;
+}</code></pre>
+
+            <h3>HTML structure</h3>
+            <pre><code>&lt;div class="flex-scene scene-rc-gap"&gt;
+  &lt;div class="rc-column"&gt;
+    &lt;div class="rc-label"&gt;gap: 0.75rem;&lt;/div&gt;
+    &lt;div class="tile-track rc-track rc-gap-both"&gt;…&lt;/div&gt;
+  &lt;/div&gt;
+
+  &lt;div class="rc-column"&gt;
+    &lt;div class="rc-label"&gt;row-gap: 0.9rem; column-gap: 0.4rem;&lt;/div&gt;
+    &lt;div class="tile-track rc-track rc-gap-split"&gt;…&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ============================================================
+           PANEL 04 — KEEP LEARNING
+      ============================================================ -->
+      <section class="demo-panel" id="keep-learning">
+        <div class="demo-layout demo-layout--stacked">
+          <div class="demo-preview">
+            <h2>p.s. › Keep Learning</h2>
+            <p>
+              Once you lean on <code>gap</code> for spacing, you can stop
+              micromanaging margins and let the container own the rhythm.
+            </p>
+
+            <hr />
+
+            <h3>Try this in your own sandbox</h3>
+            <ul class="keep-list">
+              <li>
+                Replace all margins between flex items in a layout with a single
+                <code>gap</code> on the container. Count how many lines of CSS you
+                delete.
+              </li>
+              <li>
+                Build a wrapped set of tiles with <code>gap</code> and then tweak
+                only <code>row-gap</code> to stretch out the vertical spacing without
+                touching the columns.
+              </li>
+              <li>
+                Combine <code>gap</code> with <code>justify-content</code> and
+                <code>align-content</code> to see how space between items and space
+                around the whole track interact.
+              </li>
+            </ul>
+
+            <h3>AI prompt you can steal</h3>
+            <p class="keep-prompt-label">Paste this into your AI assistant:</p>
+            <pre class="keep-prompt"><code>Show me how to replace margins
+between flex items with gap.
+
+Include:
+- A "before" example using margins
+- An "after" version using gap
+- A wrapped layout that shows
+  gap, row-gap, and column-gap.
+
+Explain what changes on the edges
+of the container in each version.</code></pre>
+          </div>
+        </div>
+      </section>
+
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <span>Professor Solo · WebDevTnT</span>
+    <span class="muted">© 2025 Josh Solomon</span>
+  </footer>
+
+</body>
+
+</html>

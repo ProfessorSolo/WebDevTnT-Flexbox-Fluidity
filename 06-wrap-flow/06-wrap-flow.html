@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>06 · Wrap & Flow · Flexbox Multi-Row Layouts</title>
+
+  <!-- Shared styles -->
+  <link rel="stylesheet" href="../styles/reset.css" />
+  <link rel="stylesheet" href="../styles/brand.css" />
+  <link rel="stylesheet" href="../styles/layout.css" />
+
+  <!-- Chapter-specific -->
+  <link rel="stylesheet" href="./styles/flex-wrap-flow.css" />
+
+  <script defer src="../scripts/ui.js"></script>
+</head>
+
+<body>
+
+  <header class="site-header">
+    <div class="brand-bar">
+      <div class="title">Professor Solo · WebDevTnT</div>
+      <nav>
+        <a class="active">Lesson</a>
+        <a>Demos</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="site-main">
+    <article class="glass glass--dark demo-card">
+
+      <header class="demo-header">
+        <p class="demo-kicker">Chapter 06 · Flexbox Fluid Architecture</p>
+        <h1>Wrap &amp; Flow · Flexbox Multi-Row Layouts</h1>
+        <p class="demo-tagline">
+          <code>flex-wrap</code> decides whether items stay on one row or spill to
+          the next. <code>flex-flow</code> bundles direction and wrapping into a
+          single line.
+        </p>
+      </header>
+
+      <!-- TABS -->
+      <div class="demo-tabs">
+        <button class="demo-tab active" data-panel="nowrap">No wrap</button>
+        <button class="demo-tab" data-panel="wrap">Wrap</button>
+        <button class="demo-tab" data-panel="flow-combos">Flow combos</button>
+        <button class="demo-tab" data-panel="keep-learning">p.s. › Keep Learning</button>
+      </div>
+
+      <!-- ============================================================
+           PANEL 01 — NO WRAP
+      ============================================================ -->
+      <section class="demo-panel active" id="nowrap">
+        <div class="demo-layout">
+
+          <div class="demo-preview">
+            <h2>No wrap: everyone crams into one row</h2>
+            <p>
+              By default, flex items don’t wrap. With <code>flex-wrap: nowrap</code>
+              the track stays on a single row and items either squeeze or overflow.
+            </p>
+
+            <div class="flex-scene wrap-scene scene-nowrap">
+              <div class="chip-track track-nowrap">
+                <div class="chip chip-1"><span class="chip-label">1</span></div>
+                <div class="chip chip-2"><span class="chip-label">2</span></div>
+                <div class="chip chip-3"><span class="chip-label">3</span></div>
+                <div class="chip chip-4"><span class="chip-label">4</span></div>
+                <div class="chip chip-5"><span class="chip-label">5</span></div>
+                <div class="chip chip-6"><span class="chip-label">6</span></div>
+              </div>
+              <p class="chip-legend">
+                Track: <code>display: flex;</code> &middot;
+                <code>flex-wrap: nowrap;</code>
+              </p>
+            </div>
+          </div>
+
+          <div class="demo-code">
+            <h3>Key CSS</h3>
+            <pre><code>.chip-track {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.track-nowrap {
+  flex-wrap: nowrap;   /* default */
+}</code></pre>
+
+            <h3>HTML structure</h3>
+            <pre><code>&lt;div class="flex-scene scene-nowrap"&gt;
+  &lt;div class="chip-track track-nowrap"&gt;
+    &lt;div class="chip"&gt;1&lt;/div&gt;
+    &lt;div class="chip"&gt;2&lt;/div&gt;
+    &lt;!-- … --&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ============================================================
+           PANEL 02 — WRAP
+      ============================================================ -->
+      <section class="demo-panel" id="wrap">
+        <div class="demo-layout">
+
+          <div class="demo-preview">
+            <h2>Wrap: items flow onto new rows</h2>
+            <p>
+              Add <code>flex-wrap: wrap</code> and the same items now flow onto a
+              second row when they run out of room. The source order stays 1 → 6.
+            </p>
+
+            <div class="flex-scene wrap-scene scene-wrap">
+              <div class="chip-track track-wrap">
+                <div class="chip chip-1"><span class="chip-label">1</span></div>
+                <div class="chip chip-2"><span class="chip-label">2</span></div>
+                <div class="chip chip-3"><span class="chip-label">3</span></div>
+                <div class="chip chip-4"><span class="chip-label">4</span></div>
+                <div class="chip chip-5"><span class="chip-label">5</span></div>
+                <div class="chip chip-6"><span class="chip-label">6</span></div>
+              </div>
+              <p class="chip-legend">
+                Track: <code>display: flex;</code> &middot;
+                <code>flex-wrap: wrap;</code>
+              </p>
+            </div>
+          </div>
+
+          <div class="demo-code">
+            <h3>Key CSS</h3>
+            <pre><code>.track-wrap {
+  flex-wrap: wrap;
+}
+
+.track-wrap .chip {
+  flex: 0 0 7rem;  /* fixed-ish width so wrapping is obvious */
+}</code></pre>
+
+            <h3>HTML structure</h3>
+            <pre><code>&lt;div class="flex-scene scene-wrap"&gt;
+  &lt;div class="chip-track track-wrap"&gt;
+    &lt;div class="chip"&gt;1&lt;/div&gt;
+    &lt;div class="chip"&gt;2&lt;/div&gt;
+    &lt;!-- … --&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ============================================================
+           PANEL 03 — FLOW COMBOS
+      ============================================================ -->
+      <section class="demo-panel" id="flow-combos">
+        <div class="demo-layout">
+
+          <div class="demo-preview">
+            <h2>Flow combos: direction + wrap in one line</h2>
+            <p>
+              <code>flex-flow</code> combines <code>flex-direction</code> and
+              <code>flex-wrap</code>. Here <code>row wrap</code> flows left → right,
+              while <code>row-reverse wrap</code> flows right → left.
+            </p>
+
+            <div class="flex-scene flow-scene">
+              <div class="flow-column">
+                <div class="flow-label">flex-flow: row wrap;</div>
+                <div class="chip-track flow-row-wrap">
+                  <div class="chip chip-1"><span class="chip-label">1</span></div>
+                  <div class="chip chip-2"><span class="chip-label">2</span></div>
+                  <div class="chip chip-3"><span class="chip-label">3</span></div>
+                  <div class="chip chip-4"><span class="chip-label">4</span></div>
+                  <div class="chip chip-5"><span class="chip-label">5</span></div>
+                  <div class="chip chip-6"><span class="chip-label">6</span></div>
+                </div>
+              </div>
+
+              <div class="flow-column">
+                <div class="flow-label">flex-flow: row-reverse wrap;</div>
+                <div class="chip-track flow-row-reverse-wrap">
+                  <div class="chip chip-1"><span class="chip-label">1</span></div>
+                  <div class="chip chip-2"><span class="chip-label">2</span></div>
+                  <div class="chip chip-3"><span class="chip-label">3</span></div>
+                  <div class="chip chip-4"><span class="chip-label">4</span></div>
+                  <div class="chip chip-5"><span class="chip-label">5</span></div>
+                  <div class="chip chip-6"><span class="chip-label">6</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="demo-code">
+            <h3>Key CSS</h3>
+            <pre><code>.flow-row-wrap {
+  flex-flow: row wrap;
+}
+
+.flow-row-reverse-wrap {
+  flex-flow: row-reverse wrap;
+}
+
+.flow-scene .chip-track .chip {
+  flex: 0 0 6.75rem;
+}</code></pre>
+
+            <h3>HTML structure</h3>
+            <pre><code>&lt;div class="flex-scene flow-scene"&gt;
+  &lt;div class="flow-column"&gt;
+    &lt;div class="flow-label"&gt;flex-flow: row wrap;&lt;/div&gt;
+    &lt;div class="chip-track flow-row-wrap"&gt;…&lt;/div&gt;
+  &lt;/div&gt;
+
+  &lt;div class="flow-column"&gt;
+    &lt;div class="flow-label"&gt;flex-flow: row-reverse wrap;&lt;/div&gt;
+    &lt;div class="chip-track flow-row-reverse-wrap"&gt;…&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ============================================================
+           PANEL 04 — KEEP LEARNING
+      ============================================================ -->
+      <section class="demo-panel" id="keep-learning">
+        <div class="demo-layout demo-layout--stacked">
+          <div class="demo-preview">
+            <h2>p.s. › Keep Learning</h2>
+            <p>
+              Wrapping is where Flexbox starts feeling like a grid. The trick:
+              main axis rules apply inside each row or column, and wrapping just
+              decides when to start a new one.
+            </p>
+
+            <hr />
+
+            <h3>Try this in your own sandbox</h3>
+            <ul class="keep-list">
+              <li>
+                Build a tag cloud that wraps with <code>flex-wrap: wrap</code>.
+                Resize the window and notice that the order never changes, only
+                the line breaks.
+              </li>
+              <li>
+                Combine <code>flex-wrap: wrap</code> with
+                <code>justify-content: center</code> and
+                <code>space-between</code> to see how rows align as they wrap.
+              </li>
+              <li>
+                Use <code>flex-flow: column wrap</code> and predict which
+                direction becomes the main axis before you run the code.
+              </li>
+            </ul>
+
+            <h3>AI prompt you can steal</h3>
+            <p class="keep-prompt-label">Paste this into your AI assistant:</p>
+            <pre class="keep-prompt"><code>Teach me flex-wrap and flex-flow
+using a set of numbered cards.
+
+Show:
+- flex-wrap: nowrap vs wrap
+- flex-flow: row wrap vs row-reverse wrap
+Explain:
+- how line breaks are chosen
+- how source order is preserved
+Give me HTML + CSS plus one
+small challenge layout to copy.</code></pre>
+          </div>
+        </div>
+      </section>
+
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <span>Professor Solo · WebDevTnT</span>
+    <span class="muted">© 2025 Josh Solomon</span>
+  </footer>
+
+</body>
+
+</html>
